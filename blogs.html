@@ -1,0 +1,2791 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Education Platform | Mentor Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="./assets/mentor-logo.jpeg" />
+
+    <style>
+      /* =========================================
+          1. CORE VARIABLES & RESET (Pen & Ink Theme)
+          ========================================= */
+      :root {
+        /* --- PEN LOGO COLOR THEME --- */
+        --header-blue: #041c32;
+        --header-orange: #d4af37;
+        --primary: #064663;
+        --secondary: #ecb365;
+        --dark: #041c32;
+        --text-body: #334155;
+        --light-bg: #f9fafb; /* Clean Paper White */
+        --white: #ffffff;
+        --faq-cyan: #12c2e9;
+        --container: 1280px;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--light-bg);
+        color: var(--text-body);
+        line-height: 1.6;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--header-blue);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      ul {
+        list-style: none;
+      }
+
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* FIX: Reduced padding-top from 140px to 122px. 
+          This matches the exact height of Header(80px) + Ticker(~42px) 
+          to remove the white gap. */
+      main {
+        flex: 1;
+        padding-top: 122px;
+        min-height: 400px;
+        color: var(--text-body);
+        font-size: 1.2rem;
+      }
+
+      /* =========================================
+          2. HEADER STYLES
+          ========================================= */
+      .site-header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: transparent;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column; /* Stack main header and ticker */
+      }
+
+      /* Main Blue Header */
+      .main-header {
+        background-color: var(--header-blue);
+        height: 80px;
+        position: relative;
+        display: flex;
+        order: 1; /* Main header on top */
+        z-index: 2;
+      }
+
+      .main-header-inner {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        display: flex;
+        height: 100%;
+        padding: 0 24px 0 0;
+        justify-content: space-between;
+      }
+
+      /* --- SCROLLING TICKER BAR --- */
+      .info-ticker {
+        background-color: var(--header-orange);
+        color: var(--dark);
+        font-size: 14px;
+        padding: 10px 0;
+        font-weight: 600;
+        overflow: hidden;
+        white-space: nowrap;
+        order: 2; /* Ticker below header */
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .ticker-track {
+        display: flex;
+        gap: 50px;
+        width: max-content;
+        animation: tickerScroll 25s linear infinite;
+      }
+
+      .info-ticker:hover .ticker-track {
+        animation-play-state: paused;
+      }
+
+      .ticker-group {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ticker-item i {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .ticker-socials {
+        display: flex;
+        gap: 15px;
+        margin-left: 20px;
+        padding-left: 20px;
+        border-left: 1px solid rgba(0, 0, 0, 0.2);
+      }
+
+      .ticker-socials a:hover {
+        opacity: 0.7;
+      }
+
+      @keyframes tickerScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Logo Area (White Slant) */
+      .logo-wrapper {
+        background: white;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding-right: 60px;
+        padding-left: 0;
+        position: relative;
+        z-index: 2;
+        clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+        width: 350px;
+        padding-left: 24px;
+      }
+
+      /* Logo */
+      .logo {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      /* Logo Image CSS */
+      .logo-img {
+        height: 65px;
+        width: auto;
+        display: block;
+        border-radius: 12px;
+        padding-left: 0;
+        object-fit: contain;
+      }
+
+      .logo-text-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .logo-main {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        color: var(--header-blue);
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: 0.5px;
+      }
+
+      .logo-sub {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-top: 2px;
+      }
+
+      /* Navigation Area */
+      .nav-wrapper {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 30px;
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 100%;
+      }
+
+      .nav-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 0 18px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.3s;
+      }
+
+      .nav-link i {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Desktop Dropdown Menu */
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        min-width: 240px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border-top: 3px solid var(--header-orange);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .nav-item:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-item {
+        display: block;
+        padding: 12px 20px;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid #f1f5f9;
+        transition: 0.2s;
+      }
+      .dropdown-item:last-child {
+        border-bottom: none;
+      }
+      .dropdown-item:hover {
+        background-color: #fff8f3;
+        color: var(--header-orange);
+        padding-left: 25px;
+      }
+
+      .hamburger {
+        display: none;
+        color: white;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-left: 20px;
+      }
+
+      /* Mobile Menu */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: white;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transform: translateY(-100%);
+        transition: 0.5s ease-in-out;
+        overflow-y: auto;
+      }
+      .mobile-menu.active {
+        transform: translateY(0);
+      }
+      .m-link {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--dark);
+        cursor: pointer;
+        display: block;
+        text-decoration: none;
+      }
+      .close-menu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      /* --- MOBILE DROPDOWN STYLES --- */
+      .m-dropdown-wrapper {
+        text-align: center;
+        width: 100%;
+        max-width: 300px;
+      }
+      .m-dropdown-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .m-dropdown-trigger i {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+      .m-dropdown-trigger.active i {
+        transform: rotate(180deg);
+        color: var(--header-orange);
+      }
+      /* Hidden by default */
+      .m-dropdown-list {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 15px;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 20px;
+        width: 100%;
+        border: 1px solid #eee;
+        animation: fadeIn 0.3s ease;
+      }
+      /* Show class toggled by JS */
+      .m-dropdown-list.show {
+        display: flex;
+      }
+
+      .m-sub-link {
+        font-size: 16px;
+        color: var(--text-body);
+        font-weight: 500;
+        transition: 0.3s;
+        text-decoration: none;
+        display: block;
+      }
+      /* Hover/Touch Effect for Mobile Dropdown Items */
+      .m-sub-link:hover,
+      .m-sub-link:active {
+        color: var(--header-orange);
+        transform: translateX(5px);
+      }
+
+      /* =========================================
+          3. FOOTER STYLES (IMPORTED)
+          ========================================= */
+      .main-footer {
+        position: relative;
+        background-color: var(--header-blue);
+        color: #e3f2fd;
+        overflow: hidden;
+        margin-top: auto;
+      }
+
+      .footer-top-strip {
+        height: 6px;
+        background: var(--header-orange);
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+      .main-footer .container {
+        padding-top: 80px;
+        padding-bottom: 30px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .footer-logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+
+      .footer-logo-img {
+        height: 60px;
+        width: auto;
+        border-radius: 12px;
+        display: block;
+      }
+
+      .footer-logo-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .footer-main-text {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-sub-text {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-top: 2px;
+      }
+
+      .footer-col p {
+        font-size: 15px;
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 25px;
+        color: white;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 15px;
+      }
+      .f-social-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: white;
+        transition: 0.3s;
+      }
+      .f-social-icon:hover {
+        background: var(--header-orange);
+        color: var(--dark);
+        transform: translateY(-3px);
+      }
+
+      .footer-heading {
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .footer-heading::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--header-orange);
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      .footer-links a {
+        color: #e3f2fd;
+        font-size: 15px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-links a:hover {
+        color: var(--header-orange);
+        padding-left: 5px;
+      }
+      .footer-links a::before {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 12px;
+        color: var(--header-orange);
+      }
+
+      .contact-list li {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+      }
+      .contact-list i {
+        color: var(--header-orange);
+        font-size: 18px;
+        margin-top: 4px;
+      }
+      .contact-list span {
+        font-size: 15px;
+        color: #e3f2fd;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 30px;
+        text-align: center;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* =========================================
+          4. BLOG SPECIFIC STYLES
+          ========================================= */
+      .blog-hero {
+        position: relative;
+        padding: 80px 0 100px;
+        background: radial-gradient(circle at top right, #064663, #041c32);
+        overflow: hidden;
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .blog-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .blog-hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+      }
+
+      .floating-item {
+        position: absolute;
+        font-size: 40px;
+        color: rgba(212, 175, 55, 0.15); /* Gold Tint */
+        animation: float-random 10s infinite ease-in-out;
+      }
+      .float-book {
+        top: 20%;
+        left: 10%;
+        animation-duration: 8s;
+        font-size: 60px;
+      }
+      .float-grad {
+        top: 30%;
+        right: 15%;
+        animation-duration: 12s;
+        font-size: 80px;
+      }
+      .float-globe {
+        bottom: 20%;
+        left: 20%;
+        animation-duration: 15s;
+        font-size: 50px;
+      }
+      .float-plane {
+        top: 15%;
+        right: 40%;
+        animation-duration: 20s;
+        font-size: 40px;
+        color: rgba(255, 255, 255, 0.1);
+      }
+
+      @keyframes float-random {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(30px, -30px) rotate(10deg);
+        }
+        66% {
+          transform: translate(-20px, 20px) rotate(-5deg);
+        }
+      }
+
+      .blog-badge {
+        background: rgba(212, 175, 55, 0.2);
+        color: var(--header-orange);
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+        margin-bottom: 20px;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+      }
+
+      .blog-title {
+        font-size: 56px;
+        font-weight: 800;
+        color: white;
+        line-height: 1.4;
+        margin-bottom: 24px;
+      }
+
+      .highlight {
+        color: var(--header-orange);
+      }
+
+      .blog-subtitle {
+        font-size: 20px;
+        color: #b0c4de;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .blog-posts-section {
+        padding: 80px 0;
+        background: var(--light-bg);
+        color: var(--dark);
+      }
+
+      .blog-filters {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 60px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 12px 28px;
+        border: none;
+        background: white;
+        color: #64748b;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        border: 1px solid transparent;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--header-blue);
+        color: var(--header-orange);
+        border-color: var(--header-orange);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(4, 28, 50, 0.2);
+      }
+
+      .featured-post-wrapper {
+        margin-bottom: 60px;
+      }
+
+      .featured-post {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+        margin-bottom: 30px;
+        animation: fadeInScale 0.5s ease forwards;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      @keyframes fadeInScale {
+        from {
+          opacity: 0;
+          transform: scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .featured-post:hover {
+        transform: translateY(-5px);
+        border-color: var(--header-orange);
+      }
+
+      .featured-image {
+        position: relative;
+        height: 100%;
+        min-height: 400px;
+        overflow: hidden;
+      }
+
+      .featured-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .featured-post:hover .featured-image img {
+        transform: scale(1.05);
+      }
+
+      .category-tag {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: white;
+        z-index: 2;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .tag-uk {
+        background: #e11d48;
+      }
+      .tag-malaysia {
+        background: var(--header-orange);
+        color: var(--header-blue);
+      }
+      .tag-singapore {
+        background: #059669;
+      }
+      .tag-europe {
+        background: #003399;
+      }
+
+      .featured-content {
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .featured-content h2 {
+        font-size: 32px;
+        color: var(--header-blue);
+        margin-bottom: 20px;
+        line-height: 1.3;
+      }
+
+      .featured-content p {
+        color: #64748b;
+        margin-bottom: 30px;
+        font-size: 18px;
+      }
+
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 40px;
+      }
+
+      .blog-card-flip {
+        background-color: transparent;
+        height: 350px;
+        perspective: 1000px;
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+        cursor: pointer; /* Added cursor to indicate clickability */
+      }
+
+      .blog-card-flip:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .blog-card-flip:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .blog-card-flip:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .blog-card-flip:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .blog-card-flip:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .blog-card-flip:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+
+      .blog-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 16px;
+      }
+
+      /* UPDATED FLIP LOGIC:
+          1. On Desktop (Device with hover capability): Hover triggers flip.
+          2. On Mobile/Tablet/Touch: Click triggers 'flipped' class.
+      */
+
+      /* Desktop Hover */
+      @media (hover: hover) {
+        .blog-card-flip:hover .blog-card-inner {
+          transform: rotateY(180deg);
+        }
+      }
+
+      /* Class-based Flip (For Click/Tap) */
+      .blog-card-flip.flipped .blog-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .blog-card-front,
+      .blog-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .blog-card-front {
+        background-color: white;
+        color: black;
+      }
+      .blog-card-front img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .front-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: linear-gradient(to top, rgba(4, 28, 50, 0.9), transparent);
+        text-align: left;
+      }
+
+      .front-content h3 {
+        color: white;
+        font-size: 24px;
+        margin-top: 50px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .blog-card-back {
+        background: linear-gradient(
+          135deg,
+          var(--header-blue) 0%,
+          var(--primary) 100%
+        );
+        color: white;
+        transform: rotateY(180deg);
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border: 2px solid var(--header-orange);
+      }
+
+      .blog-card-back h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: var(--header-orange);
+      }
+      .blog-card-back p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .blog-card-back .post-meta {
+        margin-bottom: 20px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* =========================================
+          5. ATTRACTIONS & STATS/ROADMAP SECTIONS
+          ========================================= */
+      .attractions-section {
+        padding: 100px 0;
+        background-color: #ffffff;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-header h2 {
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--header-blue);
+        margin-bottom: 15px;
+      }
+      .section-header p {
+        color: #64748b;
+        font-size: 18px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .attractions-grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .attraction-card {
+        position: relative;
+        height: 500px;
+        border-radius: 24px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+      }
+
+      .attraction-card:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .attraction-card:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .attraction-card:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .attraction-card:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+
+      .attraction-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .attraction-card:hover .attraction-bg {
+        transform: scale(1.15);
+      }
+
+      .attraction-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(4, 28, 50, 0.95) 0%,
+          rgba(4, 28, 50, 0.4) 50%,
+          transparent 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 30px;
+        transition: 0.4s ease;
+      }
+
+      .country-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(4, 28, 50, 0.6);
+        backdrop-filter: blur(10px);
+        padding: 8px 16px;
+        border-radius: 50px;
+        color: var(--header-orange);
+        font-weight: 600;
+        font-size: 14px;
+        border: 1px solid var(--header-orange);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .attraction-title {
+        color: white;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        transform: translateY(0);
+        transition: transform 0.5s ease;
+      }
+
+      .attraction-details {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+      }
+
+      .attraction-card:hover .attraction-details {
+        max-height: 200px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .attraction-card:hover .attraction-title {
+        transform: translateY(-5px);
+        color: var(--header-orange);
+      }
+
+      .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+
+      .detail-item i {
+        color: var(--header-blue);
+        background: var(--header-orange);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      /* Stats Section */
+      .stats-section {
+        background-color: var(--header-blue);
+        padding: 80px 0;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        text-align: center;
+      }
+      .stat-card {
+        padding: 20px;
+      }
+      .stat-icon {
+        font-size: 40px;
+        color: var(--header-orange);
+        margin-bottom: 15px;
+      }
+      .stat-number {
+        font-size: 48px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 5px;
+        font-family: "Outfit", sans-serif;
+      }
+      .stat-label {
+        font-size: 16px;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Roadmap Section */
+      .roadmap-section {
+        padding: 100px 0;
+        background: var(--light-bg);
+      }
+      .roadmap-intro {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 50px;
+        color: #64748b;
+        font-size: 18px;
+      }
+      .roadmap-container {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        max-width: 1000px;
+        margin: 50px auto 0;
+      }
+
+      .roadmap-line {
+        position: absolute;
+        top: 60px;
+        left: 100px;
+        width: calc(100% - 200px);
+        height: 6px;
+        background: #cbd5e1;
+        z-index: 1;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .roadmap-line::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 30%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--header-orange),
+          transparent
+        );
+        opacity: 0.8;
+        animation: beamMove 3s infinite ease-in-out;
+      }
+      @keyframes beamMove {
+        0% {
+          left: -30%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      .floating-plane {
+        position: absolute;
+        top: 35px;
+        width: 50px;
+        height: auto;
+        z-index: 1;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+        animation: flyAcross 8s linear infinite;
+      }
+
+      @keyframes flyAcross {
+        0% {
+          left: 75px;
+          transform: translateX(0) rotate(0deg);
+        }
+        100% {
+          left: calc(100% - 125px);
+          transform: translateX(0) rotate(0deg);
+        }
+      }
+
+      .roadmap-step {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 200px;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+
+      .step-img-box {
+        width: 120px;
+        height: 120px;
+        background: white;
+        border: 4px solid var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+        position: relative;
+        z-index: 3;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .step-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: kenBurnsContinuous 15s infinite alternate ease-in-out;
+      }
+
+      @keyframes kenBurnsContinuous {
+        0% {
+          transform: scale(1) translate(0, 0);
+        }
+        50% {
+          transform: scale(1.15) translate(-2px, 2px);
+        }
+        100% {
+          transform: scale(1) translate(2px, -2px);
+        }
+      }
+
+      .roadmap-step:hover .step-img-box {
+        transform: scale(1.1);
+        border-color: var(--header-orange);
+      }
+      .step-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--header-blue);
+      }
+      .step-desc {
+        font-size: 14px;
+        color: #64748b;
+      }
+      .roadmap-step.animate-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Upcoming Intakes Section */
+      .intake-section {
+        padding: 80px 0;
+        background: white;
+      }
+      .intake-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .intake-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+      }
+
+      .intake-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .intake-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .intake-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .intake-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      .intake-card:hover {
+        border-color: var(--header-orange);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .intake-img-wrapper {
+        position: relative;
+        height: 200px;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .intake-bg-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      .corner-flag {
+        position: absolute;
+        bottom: -20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 4px solid white;
+        object-fit: cover;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 2;
+      }
+
+      .intake-content {
+        padding: 30px 25px 25px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .intake-content h4 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        transition: color 0.3s ease;
+        color: var(--header-blue);
+      }
+
+      .intake-card:hover h4 {
+        color: var(--header-orange);
+      }
+
+      .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #ef4444;
+        font-weight: 700;
+        margin-bottom: 12px;
+        background: #fef2f2;
+        padding: 4px 10px;
+        border-radius: 20px;
+        width: fit-content;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: #ef4444;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+
+      .intake-date {
+        font-size: 15px;
+        color: #64748b;
+        margin-top: auto;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .intake-card:hover .intake-date {
+        color: var(--header-orange);
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.5);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* =========================================
+          6. RESPONSIVE MEDIA QUERIES
+          ========================================= */
+
+      /* TABLET & SMALL LAPTOP VIEW */
+      @media (max-width: 1100px) {
+        .intake-grid,
+        .attractions-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* UPDATED: Force 4 columns for Stats Grid in Tablet View */
+        .stats-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .logo-wrapper {
+          width: 250px;
+          padding-right: 40px;
+        }
+        .nav-link {
+          font-size: 13px;
+          padding: 0 10px;
+        }
+        .top-bar {
+          display: none;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+
+        /* UPDATED: Roadmap for Tablet - Keep 4 items in one line */
+        .roadmap-container {
+          flex-wrap: nowrap; /* Prevent wrapping */
+          gap: 10px;
+          width: 100%;
+        }
+        /* Adjust roadmap items size to fit 4 in a line */
+        .roadmap-step {
+          width: auto;
+          flex: 1;
+        }
+        .step-img-box {
+          width: 90px;
+          height: 90px;
+        }
+        /* Adjust line position for smaller circles */
+        .roadmap-line {
+          top: 45px;
+          left: 50px;
+          width: calc(100% - 100px);
+        }
+        .floating-plane {
+          top: 20px;
+        }
+      }
+
+      /* MOBILE VIEW */
+      @media (max-width: 600px) {
+        .main-header {
+          height: 60px;
+          background: var(--white);
+          border-bottom: 2px solid var(--header-blue);
+        }
+        .main-header-inner {
+          padding: 0 15px 0 0;
+        }
+        .logo-wrapper {
+          width: 100%;
+          clip-path: none;
+          background: transparent;
+          padding-right: 0;
+          padding-left: 15px;
+        }
+        .logo-img {
+          height: 45px;
+        }
+        .logo-main {
+          font-size: 20px;
+        }
+        .logo-sub {
+          font-size: 11px;
+        }
+        .nav-wrapper {
+          display: none;
+        }
+        .hamburger {
+          display: block;
+          color: var(--header-blue);
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .footer-col:nth-child(4) {
+          display: none;
+        }
+        .footer-col {
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .footer-logo-container {
+          justify-content: center;
+        }
+        .footer-heading::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .footer-socials {
+          justify-content: center;
+        }
+        .footer-links a {
+          justify-content: center;
+        }
+
+        .info-ticker {
+          display: block;
+          padding: 8px 0;
+        }
+
+        /* --- FIX START: Removed Whitespace & Fitted Screen --- */
+
+        /* FIX 1: Recalculated padding-top to 98px. 
+           (Header 60px + Ticker ~38px = 98px). 
+           This removes the white gap between scroll bar (ticker) and hero. */
+        main {
+          padding-top: 98px;
+        }
+
+        /* FIX 2: Fit Hero to Screen */
+        .blog-hero {
+          min-height: calc(100vh - 98px); /* Height of viewport minus header */
+          padding: 40px 0; /* Reduced padding for mobile to fit content */
+          display: flex;
+          align-items: center;
+        }
+        /* --- FIX END --- */
+
+        /* Reset Roadmap to column for Mobile */
+        .roadmap-container {
+          flex-direction: column;
+          align-items: center;
+          gap: 40px;
+          flex-wrap: wrap; /* Allow wrap for column */
+        }
+        .roadmap-line {
+          width: 4px;
+          top: 60px;
+          height: calc(100% - 120px);
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .roadmap-line::after {
+          width: 100%;
+          height: 30%;
+          background: linear-gradient(
+            180deg,
+            transparent,
+            var(--header-orange),
+            transparent
+          );
+          animation: beamMoveVertical 3s infinite ease-in-out;
+        }
+        @keyframes beamMoveVertical {
+          0% {
+            top: -30%;
+          }
+          100% {
+            top: 100%;
+          }
+        }
+
+        .floating-plane {
+          top: 60px;
+          left: 50%;
+          margin-left: -25px;
+          animation: flyDown 8s linear infinite;
+        }
+        @keyframes flyDown {
+          0% {
+            top: 60px;
+            transform: rotate(90deg);
+          }
+          100% {
+            top: calc(100% - 60px);
+            transform: rotate(90deg);
+          }
+        }
+
+        /* Restore Roadmap sizes for mobile column view */
+        .roadmap-step {
+          width: 100%;
+        }
+        .step-img-box {
+          width: 120px;
+          height: 120px;
+        }
+
+        .featured-post {
+          grid-template-columns: 1fr;
+        }
+        .featured-image {
+          min-height: auto;
+          height: auto;
+          aspect-ratio: 16/9;
+        }
+        .blog-title {
+          font-size: 32px;
+        }
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+        .attractions-grid,
+        .intake-grid,
+        .stats-grid {
+          /* Explicitly set stats-grid to 1 column on mobile */
+          grid-template-columns: 1fr;
+        }
+        .attraction-card {
+          height: 400px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="main-header">
+        <div class="main-header-inner">
+          <div class="logo-wrapper">
+            <a href="index.html" class="logo">
+              <img src="assets\mentor-logo.jpeg" alt="Logo" class="logo-img" />
+              <div class="logo-text-group">
+                <span class="logo-main">MENTOR</span>
+                <span class="logo-sub">ACADEMY</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="nav-wrapper">
+            <ul class="nav-menu">
+              <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+              <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+              <li class="nav-item">
+                <a href="programs.html" class="nav-link">Programs</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link"
+                  >Destinations <i class="fa-solid fa-angle-down"></i
+                ></a>
+                <div class="dropdown-menu">
+                  <a href="malaysia.html" class="dropdown-item"
+                    >Study in Malaysia</a
+                  >
+                  <a href="singapore.html" class="dropdown-item"
+                    >Study in Singapore</a
+                  >
+                  <a href="UK.html" class="dropdown-item">Study in UK</a>
+                  <a href="europe.html" class="dropdown-item"
+                    >Study in Europe</a
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <button class="hamburger" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-ticker">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="close-menu" id="closeBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+      <a href="index.html" class="m-link">Home</a>
+      <a href="about.html" class="m-link">About</a>
+      <a href="programs.html" class="m-link">Programs</a>
+
+      <div class="m-dropdown-wrapper">
+        <div class="m-link m-dropdown-trigger" id="mDropdownTrigger">
+          Destinations <i class="fa-solid fa-angle-down"></i>
+        </div>
+        <div class="m-dropdown-list" id="mDropdownList">
+          <a href="malaysia.html" class="m-sub-link">Study in Malaysia</a>
+          <a href="singapore.html" class="m-sub-link">Study in Singapore</a>
+          <a href="UK.html" class="m-sub-link">Study in UK</a>
+          <a href="europe.html" class="m-sub-link">Study in Europe</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="blog-hero">
+        <div class="blog-hero-bg">
+          <div class="floating-item float-book">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="floating-item float-grad">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <div class="floating-item float-globe">
+            <i class="fas fa-globe-asia"></i>
+          </div>
+          <div class="floating-item float-plane">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="blog-hero-content">
+            <h1 class="blog-title">
+              Your Gateway to <br /><span class="highlight"
+                >Global Education</span
+              >
+            </h1>
+            <p class="blog-subtitle">
+              Discover opportunities in current trending destinations: UK,
+              Malaysia, Singapore, and Europe.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <i class="fas fa-history stat-icon"></i>
+              <div class="stat-number" data-target="12">0</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-user-graduate stat-icon"></i>
+              <div class="stat-number" data-target="5000">0</div>
+              <div class="stat-label">Students Placed</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-passport stat-icon"></i>
+              <div class="stat-number" data-target="99">0</div>
+              <div class="stat-label">% Visa Success</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-university stat-icon"></i>
+              <div class="stat-number" data-target="50">0</div>
+              <div class="stat-label">Partner Unis</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="intake-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Upcoming Intakes</h2>
+            <p>Don't miss the deadlines for your preferred destination.</p>
+          </div>
+          <div class="intake-grid">
+            <div class="intake-card">
+              <div class="intake-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=600&auto=format&fit=crop"
+                  class="intake-bg-img"
+                  alt="United Kingdom Education"
+                />
+                <img
+                  src="https://flagcdn.com/w160/gb.png"
+                  class="corner-flag"
+                  alt="UK Flag"
+                />
+              </div>
+              <div class="intake-content">
+                <h4>United Kingdom</h4>
+                <div class="live-badge">
+                  <span class="dot"></span> Applications Open
+                </div>
+                <p class="intake-date">
+                  <i class="far fa-calendar-alt"></i> Intake: Sep 2025
+                </p>
+              </div>
+            </div>
+
+            <div class="intake-card">
+              <div class="intake-img-wrapper">
+                <img
+                  src="https://modistudyabroad.com/wp-content/uploads/2022/01/08-1-1024x660.png"
+                  class="intake-bg-img"
+                  alt="Malaysia Education"
+                />
+                <img
+                  src="https://flagcdn.com/w160/my.png"
+                  class="corner-flag"
+                  alt="Malaysia Flag"
+                />
+              </div>
+              <div class="intake-content">
+                <h4>Malaysia</h4>
+                <div class="live-badge">
+                  <span class="dot"></span> Rolling Admissions
+                </div>
+                <p class="intake-date">
+                  <i class="far fa-calendar-alt"></i> Intake: Mar/Aug 2025
+                </p>
+              </div>
+            </div>
+
+            <div class="intake-card">
+              <div class="intake-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=600&auto=format&fit=crop"
+                  class="intake-bg-img"
+                  alt="Singapore Education"
+                />
+                <img
+                  src="https://flagcdn.com/w160/sg.png"
+                  class="corner-flag"
+                  alt="Singapore Flag"
+                />
+              </div>
+              <div class="intake-content">
+                <h4>Singapore</h4>
+                <div class="live-badge">
+                  <span class="dot"></span> Priority Round
+                </div>
+                <p class="intake-date">
+                  <i class="far fa-calendar-alt"></i> Intake: Aug 2025
+                </p>
+              </div>
+            </div>
+
+            <div class="intake-card">
+              <div class="intake-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=600&auto=format&fit=crop"
+                  class="intake-bg-img"
+                  alt="Europe Education"
+                />
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/1200px-Flag_of_Europe.svg.png"
+                  class="corner-flag"
+                  alt="Europe Flag"
+                />
+              </div>
+              <div class="intake-content">
+                <h4>Europe (Germany/France)</h4>
+                <div class="live-badge">
+                  <span class="dot"></span> Visa Open
+                </div>
+                <p class="intake-date">
+                  <i class="far fa-calendar-alt"></i> Intake: Sep/Oct 2025
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blog-posts-section">
+        <div class="container">
+          <div class="blog-filters">
+            <button class="filter-btn active" data-filter="all">
+              All Destinations
+            </button>
+            <button class="filter-btn" data-filter="uk">
+              <i class="fas fa-flag"></i> UK
+            </button>
+            <button class="filter-btn" data-filter="malaysia">
+              <i class="fas fa-moon"></i> Malaysia
+            </button>
+            <button class="filter-btn" data-filter="singapore">
+              <i class="fas fa-lion"></i> Singapore
+            </button>
+            <button class="filter-btn" data-filter="europe">
+              <i class="fas fa-euro-sign"></i> Europe
+            </button>
+          </div>
+
+          <div class="featured-post-wrapper">
+            <div class="featured-post" data-category="uk">
+              <div class="featured-image">
+                <img
+                  src="https://transglobaloverseas.com/wp-content/uploads/2024/05/Study-in-UK-for-Indian-Students-After-12th-Complete-Guide.webp"
+                  alt="UK Education"
+                />
+                <span class="category-tag tag-uk">UK</span>
+              </div>
+              <div class="featured-content">
+                <h2>
+                  Why the UK is the #1 Choice for Indian Students After 12th
+                </h2>
+                <p>
+                  From world-class universities like Oxford and Cambridge to the
+                  post-study work visa opportunities, discover why the UK
+                  remains a top destination for undergraduate studies.
+                </p>
+              </div>
+            </div>
+
+            <div class="featured-post" data-category="malaysia">
+              <div class="featured-image">
+                <img
+                  src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1000&auto=format&fit=crop"
+                  alt="Malaysia Education"
+                />
+                <span class="category-tag tag-malaysia">Malaysia</span>
+              </div>
+              <div class="featured-content">
+                <h2>Study in Malaysia: Affordable Excellence</h2>
+                <p>
+                  Home to global branch campuses like Nottingham and Monash,
+                  Malaysia offers a world-class UK or Australian degree at a
+                  fraction of the cost in a vibrant, multicultural setting.
+                </p>
+              </div>
+            </div>
+
+            <div class="featured-post" data-category="singapore">
+              <div class="featured-image">
+                <img
+                  src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1000&auto=format&fit=crop"
+                  alt="Singapore Education"
+                />
+                <span class="category-tag tag-singapore">Singapore</span>
+              </div>
+              <div class="featured-content">
+                <h2>Singapore: The Gateway to Global Careers</h2>
+                <p>
+                  With top-ranking universities like NUS and NTU, Singapore is
+                  the premier destination for students aiming for high-growth
+                  careers in technology, finance, and research in Asia.
+                </p>
+              </div>
+            </div>
+
+            <div class="featured-post" data-category="europe">
+              <div class="featured-image">
+                <img
+                  src="https://assets.timesconsultant.com/uploads/top_countries_to_study_in_europe_52d9119bb0.jpg"
+                  alt="Europe Education"
+                />
+                <span class="category-tag tag-europe">Europe</span>
+              </div>
+              <div class="featured-content">
+                <h2>Study in Europe: High Quality at Low Cost</h2>
+                <p>
+                  Experience tuition-free education in public universities
+                  across Germany and France. Gain access to 27 Schengen
+                  countries with a single visa.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-grid">
+            <div class="blog-card-flip" data-category="uk">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=300&fit=crop"
+                    alt="London City"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-uk">UK</span>
+                    <h3>Part-time Work Rights</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Part-time Work Rights</h3>
+                  <p>
+                    International students can work up to 20 hours per week
+                    during term time. Learn how this helps manage your living
+                    expenses.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="uk">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&h=300&fit=crop"
+                    alt="UK Library"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-uk">UK</span>
+                    <h3>IELTS Preparation Tips</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Preparing for IELTS</h3>
+                  <p>
+                    Essential tips to score 7.0+ bands. We cover listening,
+                    reading, writing, and speaking strategies.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="uk">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop"
+                    alt="London Bus"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-uk">UK</span>
+                    <h3>Student Life in London</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Experiencing London Life</h3>
+                  <p>
+                    From museums to nightlife, discover what makes London the
+                    best student city in the world.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="malaysia">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&h=300&fit=crop"
+                    alt="Malaysia Uni"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-malaysia">Malaysia</span>
+                    <h3>Affordable Quality</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Affordable Quality</h3>
+                  <p>
+                    Get a UK or US degree at a fraction of the cost through 2+1
+                    twinning programs.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="malaysia">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://media.tacdn.com/media/attractions-splice-spp-674x446/0b/96/b2/00.jpg"
+                    alt="KL Tower"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-malaysia">Malaysia</span>
+                    <h3>Cultural Diversity</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Cultural Diversity</h3>
+                  <p>
+                    Experience a vibrant melting pot of Malay, Chinese, and
+                    Indian cultures.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="malaysia">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://cdn.kimkim.com/files/a/images/522b8c7df4a45dabe356d755db157db84acaaa95/original-4accc57f4a3dec9de99e689892431dac.jpg"
+                    alt="Malaysia Nature"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-malaysia">Malaysia</span>
+                    <h3>Visa Process Simplified</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Malaysia Student Visa</h3>
+                  <p>
+                    A step-by-step guide to applying for a Malaysian student
+                    pass using the EMGS system.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="singapore">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=500&h=300&fit=crop"
+                    alt="Singapore Skyline"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-singapore">Singapore</span>
+                    <h3>Asian Tech Hub</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Singapore: Tech Hub</h3>
+                  <p>
+                    Explore high-tech courses in AI and Robotics. Singapore's
+                    universities are ranked top in the world.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="singapore">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1565967511849-76a60a516170?w=500&h=300&fit=crop"
+                    alt="Marina Bay"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-singapore">Singapore</span>
+                    <h3>Scholarships Guide</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Scholarships Guide</h3>
+                  <p>
+                    A comprehensive list of government (MOE) and
+                    university-specific scholarships.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="singapore">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTQgIiksmE8drPd15jceDFdlE-7-RoYVytKg&s"
+                    alt="Singapore Garden"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-singapore">Singapore</span>
+                    <h3>Career Opportunities</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Jobs & PR</h3>
+                  <div class="post-meta">
+                    <span><i class="far fa-calendar"></i> Sep 10, 2025</span>
+                  </div>
+                  <p>
+                    Understanding the Tuition Grant Scheme and how working in
+                    Singapore leads to PR.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="europe">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1527866959252-deab85ef7d1b?w=500&h=300&fit=crop"
+                    alt="Berlin"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-europe">Europe</span>
+                    <h3>Schengen Visa Benefits</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Explore 27 Countries</h3>
+                  <p>
+                    With one student visa, you can travel across the entire
+                    Schengen area during weekends and holidays.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="europe">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1599946347371-68eb71b16afc?w=500&h=300&fit=crop"
+                    alt="Germany University"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-europe">Europe</span>
+                    <h3>Free Education in Germany</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Public Universities</h3>
+                  <p>
+                    Learn how international students can study for free or at
+                    very low semester fees in top German universities.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="blog-card-flip" data-category="europe">
+              <div class="blog-card-inner">
+                <div class="blog-card-front">
+                  <img
+                    src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop"
+                    alt="Paris"
+                  />
+                  <div class="front-content">
+                    <span class="category-tag tag-europe">Europe</span>
+                    <h3>Post-Study Work Visa</h3>
+                  </div>
+                </div>
+                <div class="blog-card-back">
+                  <h3>Stay Back Options</h3>
+                  <p>
+                    France offers a 2-year post-study work visa for Masters
+                    graduates, opening doors to EU careers.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="roadmap-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Your Journey Roadmap</h2>
+            <p class="roadmap-intro">
+              Your journey to a global degree is a structured path. We guide you
+              through every milestone, ensuring a hassle-free transition from
+              your home country to your dream university.
+            </p>
+          </div>
+          <div class="roadmap-container">
+            <div class="roadmap-line"></div>
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/7893/7893979.png"
+              class="floating-plane"
+              alt="Flying Plane"
+            />
+
+            <div class="roadmap-step">
+              <div class="step-img-box">
+                <img
+                  src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&q=80&w=200&h=200"
+                  alt="Consultation"
+                />
+              </div>
+              <h4 class="step-title">1. Counselling</h4>
+              <p class="step-desc">
+                Free profile analysis and university selection.
+              </p>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-img-box">
+                <img
+                  src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=200&h=200"
+                  alt="Application"
+                />
+              </div>
+              <h4 class="step-title">2. Application</h4>
+              <p class="step-desc">
+                Document preparation and swift submission.
+              </p>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-img-box">
+                <img
+                  src="https://media.istockphoto.com/id/1452132481/photo/close-up-of-approved-and-rejected-stamps-on-table.jpg?s=612x612&w=0&k=20&c=jQNnYDC78v1yQY0rYMhwofvNFPdWGGGFf97M6LoVWyk="
+                  alt="Visa"
+                />
+              </div>
+              <h4 class="step-title">3. Visa Approval</h4>
+              <p class="step-desc">Expert guidance on visa interviews.</p>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-img-box">
+                <img
+                  src="https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&q=80&w=200&h=200"
+                  alt="Travel"
+                />
+              </div>
+              <h4 class="step-title">4. Fly High</h4>
+              <p class="step-desc">Pre-departure briefing and accommodation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="attractions-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Life Beyond the Classroom</h2>
+            <p>
+              Experience the vibrant culture and lifestyle that awaits you in
+              these destinations.
+            </p>
+          </div>
+
+          <div class="attractions-grid">
+            <div class="attraction-card" data-category="uk">
+              <span class="country-badge">United Kingdom</span>
+              <img
+                src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?q=80&w=600&auto=format&fit=crop"
+                alt="Big Ben"
+                class="attraction-bg"
+              />
+              <div class="attraction-overlay">
+                <h3 class="attraction-title">Gateway to Europe</h3>
+                <div class="attraction-details">
+                  <div class="detail-item">
+                    <i class="fas fa-landmark"></i> Explore Historic Castles
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-futbol"></i> Premier League Matches
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-train"></i> Weekend trips to Paris & Rome
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="attraction-card" data-category="malaysia">
+              <span class="country-badge">Malaysia</span>
+              <img
+                src="https://images.unsplash.com/photo-1506966953602-c20cc11f75e3"
+                alt="Petronas Towers"
+                class="attraction-bg"
+              />
+              <div class="attraction-overlay">
+                <h3 class="attraction-title">Truly Asia Experience</h3>
+                <div class="attraction-details">
+                  <div class="detail-item">
+                    <i class="fas fa-utensils"></i> World-Class Street Food
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-tree"></i> Ancient Rainforests
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-umbrella-beach"></i> Affordable Tropical
+                    Travel
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="attraction-card" data-category="singapore">
+              <span class="country-badge">Singapore</span>
+              <img
+                src="https://img.freepik.com/free-photo/cityscape-singapore_335224-688.jpg?semt=ais_hybrid&w=740&q=80"
+                alt="Gardens by the Bay"
+                class="attraction-bg"
+              />
+              <div class="attraction-overlay">
+                <h3 class="attraction-title">City in a Garden</h3>
+                <div class="attraction-details">
+                  <div class="detail-item">
+                    <i class="fas fa-building"></i> Futuristic Architecture
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-shield-alt"></i> Safest City in the World
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-music"></i> Global Concert Hub
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="attraction-card" data-category="europe">
+              <span class="country-badge">Europe</span>
+              <img
+                src="https://media.istockphoto.com/id/488157695/photo/studying-abroad-in-london.jpg?s=612x612&w=0&k=20&c=684Qwk7WFV6yU9LDAEUdWRwqyeixP32_GEQANza1ZnI="
+                alt="Swiss Alps"
+                class="attraction-bg"
+              />
+              <div class="attraction-overlay">
+                <h3 class="attraction-title">The European Dream</h3>
+                <div class="attraction-details">
+                  <div class="detail-item">
+                    <i class="fas fa-train"></i> Easy Rail Travel
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-history"></i> Rich Cultural History
+                  </div>
+                  <div class="detail-item">
+                    <i class="fas fa-snowflake"></i> Winter Sports & Alps
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer" id="contact">
+      <div class="footer-top-strip"></div>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#" class="footer-logo-container">
+              <img
+                src="assets\mentor-logo.jpeg"
+                alt="Logo"
+                class="footer-logo-img"
+              />
+              <div class="footer-logo-text">
+                <span class="footer-main-text">MENTOR</span>
+                <span class="footer-sub-text">ACADEMY</span>
+              </div>
+            </a>
+            <p>
+              Empowering students to achieve their global education dreams. With
+              over 12 years of experience, we connect you to the best
+              universities worldwide.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-pinterest"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="programs.html">Programs</a></li>
+              <li><a href="blogs.html">Blog</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Destinations</h4>
+            <ul class="footer-links">
+              <li><a href="malaysia.html">Study in Malaysia</a></li>
+              <li><a href="singapore.html">Study in Singapore</a></li>
+              <li><a href="UK.html">Study in UK</a></li>
+              <li><a href="europe.html">Study in Europe</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Get in Touch</h4>
+            <ul class="contact-list">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Madhapur, 100 ft road, Hyderabad, Telangana, 500081</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 98765 43210</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@mentoracademy.edu</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          &copy; 2026 Mentor Academy Consultancy Services. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 1. Mobile Menu Logic (Updated to working logic)
+      const menuBtn = document.getElementById("menuBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (menuBtn && closeBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.classList.add("active");
+        });
+        closeBtn.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+        });
+      }
+
+      // 2. Mobile Dropdown Toggle
+      const mDropdownTrigger = document.getElementById("mDropdownTrigger");
+      const mDropdownList = document.getElementById("mDropdownList");
+
+      if (mDropdownTrigger && mDropdownList) {
+        mDropdownTrigger.addEventListener("click", (e) => {
+          e.stopPropagation(); // Prevent bubbling just in case
+          // Toggle visibility class
+          mDropdownList.classList.toggle("show");
+          // Toggle arrow rotation class
+          mDropdownTrigger.classList.toggle("active");
+        });
+      }
+
+      // 3. Filter functionality for Blog, Attractions, and Featured Banners
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          // Manage Active Button State
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const filter = button.getAttribute("data-filter");
+
+          // Filter Blog Cards
+          const blogCards = document.querySelectorAll(".blog-card-flip");
+          blogCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category") === filter
+            ) {
+              card.style.display = "block";
+              // Reset Animation
+              card.style.animation = "none";
+              card.offsetHeight; /* trigger reflow */
+              card.style.animation = "fadeInUp 0.5s ease forwards";
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          // Filter Attraction Cards
+          const attractionCards = document.querySelectorAll(".attraction-card");
+          attractionCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category") === filter
+            ) {
+              card.style.display = "block";
+              // Reset Animation
+              card.style.animation = "none";
+              card.offsetHeight; /* trigger reflow */
+              card.style.animation = "fadeInUp 0.8s ease forwards";
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          // Filter Featured Banners
+          const featuredPosts = document.querySelectorAll(".featured-post");
+          featuredPosts.forEach((post) => {
+            if (filter === "all") {
+              post.style.display = "grid";
+              // Reset animation
+              post.style.animation = "none";
+              post.offsetHeight;
+              post.style.animation = "fadeInScale 0.5s ease forwards";
+            } else if (post.getAttribute("data-category") === filter) {
+              post.style.display = "grid";
+              // Reset animation
+              post.style.animation = "none";
+              post.offsetHeight;
+              post.style.animation = "fadeInScale 0.5s ease forwards";
+            } else {
+              post.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // 4. SCROLL ANIMATIONS (Counters and Roadmap)
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- Counter Animation ---
+        const counters = document.querySelectorAll(".stat-number");
+        const speed = 200; // The lower the slower
+
+        const counterObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const counter = entry.target;
+                const updateCount = () => {
+                  const target = +counter.getAttribute("data-target");
+                  const count = +counter.innerText;
+
+                  // Lower inc to slow and higher to slow
+                  const inc = target / speed;
+
+                  if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 20);
+                  } else {
+                    counter.innerText = target + "+";
+                  }
+                };
+                updateCount();
+                observer.unobserve(counter);
+              }
+            });
+          },
+          { threshold: 0.5 },
+        );
+
+        counters.forEach((counter) => {
+          counterObserver.observe(counter);
+        });
+
+        // --- Roadmap Scroll Trigger ---
+        const roadmapSteps = document.querySelectorAll(".roadmap-step");
+        const roadmapObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry, index) => {
+              if (entry.isIntersecting) {
+                // Add delay based on index for stagger effect
+                setTimeout(() => {
+                  entry.target.classList.add("animate-in");
+                }, index * 200);
+              }
+            });
+          },
+          { threshold: 0.3 },
+        );
+
+        roadmapSteps.forEach((step) => {
+          roadmapObserver.observe(step);
+        });
+
+        // --- 5. NEW: CLICK TO FLIP FOR MOBILE ---
+        // Select all flip cards
+        const flipCards = document.querySelectorAll(".blog-card-flip");
+
+        flipCards.forEach((card) => {
+          card.addEventListener("click", function () {
+            // Toggle the 'flipped' class on click/tap
+            this.classList.toggle("flipped");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

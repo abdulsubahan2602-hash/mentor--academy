@@ -1,0 +1,3130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | Mentor Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="./assets/mentor-logo.jpeg" />
+
+    <style>
+      /* =========================================
+           1. CORE VARIABLES & RESET (Pen & Ink Theme)
+           ========================================= */
+      :root {
+        /* --- PEN LOGO COLOR THEME --- */
+
+        /* Deep Ink Blue (Primary Backgrounds) */
+        --header-blue: #041c32;
+
+        /* Metallic Gold (Accents/Nib) */
+        --header-orange: #d4af37;
+
+        /* Secondary Ink (Buttons/Hovers) */
+        --primary: #064663;
+
+        /* Light Blue/Grey Wash (Secondary Backgrounds) */
+        --secondary: #ecb365;
+
+        --dark: #041c32;
+        --text-body: #334155;
+        --light-bg: #f9fafb;
+        /* Clean Paper White */
+        --white: #ffffff;
+
+        /* NEW: FAQ Specific Color */
+        --faq-cyan: #12c2e9;
+
+        --container: 1280px;
+        --transition: all 0.3s ease;
+
+        /* --- MAPPING ABOUT PAGE VARIABLES TO NEW SCHEME --- */
+        --theme-yellow: var(--header-orange);
+        --theme-blue: var(--header-blue);
+        --theme-black: var(--dark);
+        --theme-white: var(--white);
+        --theme-gray: #e2e8f0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--light-bg);
+        color: var(--text-body);
+        line-height: 1.6;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--header-blue);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* FIX: RESTORED PADDING FOR HEADER
+           Header Height: 80px (Main) + 45px (Ticker) = ~125px
+        */
+      main {
+        flex: 1;
+        padding-top: 125px;
+        /* Push content down for fixed header */
+        min-height: 400px;
+        color: var(--text-body);
+        font-size: 1.2rem;
+        display: block;
+        width: 100%;
+      }
+
+      @media (max-width: 992px) {
+        main {
+          padding-top: 80px;
+          /* Smaller header on tablet/mobile */
+        }
+      }
+
+      @media (max-width: 600px) {
+        main {
+          padding-top: 110px;
+          /* Adjust for mobile header layout */
+        }
+      }
+
+      /* =========================================
+           2. HEADER STYLES (Integrated)
+           ========================================= */
+      .site-header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: transparent;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Main Blue Header */
+      .main-header {
+        background-color: var(--header-blue);
+        height: 80px;
+        position: relative;
+        display: flex;
+        order: 1;
+        z-index: 2;
+      }
+
+      .main-header-inner {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        display: flex;
+        height: 100%;
+        padding: 0 24px 0 0;
+        justify-content: space-between;
+      }
+
+      /* --- SCROLLING TICKER BAR --- */
+      .info-ticker {
+        background-color: var(--header-orange);
+        color: var(--dark);
+        font-size: 14px;
+        padding: 12px 0;
+        font-weight: 600;
+        overflow: hidden;
+        white-space: nowrap;
+        order: 2;
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .ticker-track {
+        display: flex;
+        gap: 50px;
+        width: max-content;
+        animation: tickerScroll 25s linear infinite;
+      }
+
+      .info-ticker:hover .ticker-track {
+        animation-play-state: paused;
+      }
+
+      .ticker-group {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ticker-item i {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .ticker-socials {
+        display: flex;
+        gap: 15px;
+        margin-left: 20px;
+        padding-left: 20px;
+        border-left: 1px solid rgba(0, 0, 0, 0.2);
+      }
+
+      .ticker-socials a:hover {
+        opacity: 0.7;
+      }
+
+      @keyframes tickerScroll {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Logo Area (White Slant) */
+      .logo-wrapper {
+        background: white;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding-right: 60px;
+        padding-left: 0;
+        position: relative;
+        z-index: 2;
+        clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+        width: 350px;
+        padding-left: 24px;
+      }
+
+      .logo {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        height: 65px;
+        width: auto;
+        display: block;
+        border-radius: 12px;
+        padding-left: 0;
+        object-fit: contain;
+      }
+
+      .logo-text-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .logo-main {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        color: var(--header-blue);
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: 0.5px;
+      }
+
+      .logo-sub {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-top: 2px;
+      }
+
+      /* Navigation Area */
+      .nav-wrapper {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 30px;
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 100%;
+      }
+
+      .nav-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 0 18px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.3s;
+      }
+
+      .nav-link i {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Desktop Dropdown Menu */
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        min-width: 240px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border-top: 3px solid var(--header-orange);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .nav-item:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-item {
+        display: block;
+        padding: 12px 20px;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid #f1f5f9;
+        transition: 0.2s;
+      }
+
+      .dropdown-item:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-item:hover {
+        background-color: #fff8f3;
+        color: var(--header-orange);
+        padding-left: 25px;
+      }
+
+      .hamburger {
+        display: none;
+        color: white;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-left: 20px;
+      }
+
+      /* =========================================
+           3. ABOUT PAGE SPECIFIC STYLES
+           ========================================= */
+
+      /* 1. Hero Carousel */
+      .hero-carousel {
+        position: relative;
+        width: 100vw;
+        height: 85vh;
+        /* Taller for impact */
+        background-color: var(--theme-black);
+        overflow: hidden;
+        margin-top: 0;
+      }
+
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        z-index: 1;
+        transition:
+          opacity 1s ease,
+          visibility 1s ease;
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        z-index: 2;
+      }
+
+      .slide-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transform: scale(1.1);
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(11, 36, 71, 0.4),
+          rgba(11, 36, 71, 0.8)
+        );
+        /* Updated to Navy tint */
+        z-index: 1;
+      }
+
+      .slide-content {
+        position: relative;
+        z-index: 3;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .hero-carousel .btn-primary {
+        background-color: var(--header-orange) !important;
+        color: var(--theme-black) !important;
+        border: none;
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 50px;
+        margin-top: 2rem;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .hero-carousel .btn-primary:hover {
+        background-color: var(--white) !important;
+        color: var(--header-blue) !important;
+        transform: translateY(-3px);
+      }
+
+      /* Carousel Indicators */
+      .carousel-indicators {
+        position: absolute;
+        bottom: 3rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 1rem;
+        z-index: 10;
+      }
+
+      .indicator {
+        width: 60px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        transition: height 0.3s ease;
+      }
+
+      .indicator.active {
+        height: 6px;
+      }
+
+      .progress-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background-color: var(--header-orange);
+      }
+
+      .slide-content h1 {
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+        color: var(--white);
+        line-height: 1.1;
+      }
+
+      .slide-content p {
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: var(--white);
+        max-width: 800px;
+      }
+
+      /* 2. Story Section */
+      .story-section {
+        padding: 5rem 5%;
+        background: var(--white);
+        color: var(--theme-black);
+      }
+
+      .story-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .story-text h6 {
+        color: var(--header-blue);
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .story-text h6 span {
+        color: var(--header-orange);
+      }
+
+      .story-text h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--theme-black);
+      }
+
+      .story-text p {
+        margin-bottom: 1.5rem;
+        color: #333;
+        line-height: 1.6;
+        font-size: 1.1rem;
+      }
+
+      .signature {
+        margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .sig-img {
+        width: 150px;
+        opacity: 0.7;
+      }
+
+      .story-img {
+        position: relative;
+      }
+
+      .story-img img {
+        width: 100%;
+        border-radius: 0;
+        border: 5px solid var(--header-blue);
+        box-shadow: 15px 15px 0px var(--header-orange);
+      }
+
+      .year-badge {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--header-blue);
+        color: var(--white);
+        padding: 1rem 2rem;
+        font-weight: 800;
+        font-size: 1.5rem;
+        border: 2px solid var(--header-orange);
+      }
+
+      /* 3. Growth Graph */
+      .growth-section {
+        padding: 5rem 5%;
+        background: #fff;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .growth-container {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+        height: 600px;
+        margin-top: 3rem;
+      }
+
+      .growth-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        overflow: visible;
+      }
+
+      .growth-path {
+        fill: none;
+        stroke: var(--header-blue);
+        stroke-width: 4;
+        stroke-linecap: round;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+      }
+
+      .growth-node {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background: var(--header-orange);
+        border: 4px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px var(--header-blue);
+        z-index: 2;
+        transform: translate(-50%, -50%) scale(0);
+        transform-origin: center;
+      }
+
+      .growth-card {
+        position: absolute;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-left: 5px solid var(--header-orange);
+        width: 260px;
+        z-index: 3;
+        opacity: 0;
+      }
+
+      .growth-card h3 {
+        color: var(--header-blue);
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+        font-weight: 800;
+      }
+
+      .growth-card h4 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--theme-black);
+      }
+
+      /* 4. MVV Section */
+      .mvv-section {
+        padding: 5rem 5%;
+        background: var(--theme-gray);
+        color: var(--theme-black);
+      }
+
+      .mvv-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .mvv-card {
+        background: var(--white);
+        padding: 2.5rem;
+        border-bottom: 5px solid var(--header-orange);
+        text-align: center;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+      }
+
+      .mvv-card:hover {
+        transform: translateY(-10px);
+        background: var(--header-blue);
+      }
+
+      .mvv-card:hover h3,
+      .mvv-card:hover p {
+        color: var(--white);
+      }
+
+      .mvv-card:hover .mvv-icon {
+        color: var(--header-orange);
+      }
+
+      .mvv-icon {
+        font-size: 2.5rem;
+        color: var(--header-blue);
+        margin-bottom: 1.5rem;
+      }
+
+      .mvv-card h3 {
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+        color: var(--theme-black);
+        font-weight: 700;
+      }
+
+      /* 5. Director Section */
+      .director-section {
+        background: var(--header-blue);
+        color: var(--white);
+        padding: 5rem 5%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .director-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0px;
+        height: 100%;
+        background: var(--header-orange);
+      }
+
+      .director-container {
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .director-img {
+        width: 250px;
+        height: 250px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        border: 5px solid var(--header-orange);
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .director-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .director-content h2 {
+        color: var(--header-orange);
+        margin-bottom: 1rem;
+        font-size: 2.5rem;
+      }
+
+      .director-content blockquote {
+        font-size: 1.4rem;
+        font-style: italic;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        color: var(--white);
+        border-left: 3px solid var(--header-blue);
+        padding-left: 1.5rem;
+      }
+
+      .director-content h3 {
+        color: #a5d7e8;
+      }
+
+      /* 6. Impact Stats */
+      .impact-section {
+        padding: 4rem 5%;
+        background: var(--header-orange);
+        color: var(--theme-black);
+        text-align: center;
+      }
+
+      .impact-grid {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .impact-item h3 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        color: var(--header-blue);
+      }
+
+      .impact-item p {
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      /* 7. Why Detailed */
+      .why-detailed {
+        padding: 5rem 5%;
+        background: var(--white);
+        color: var(--theme-black);
+      }
+
+      .why-detailed .section-header h2 {
+        color: var(--header-blue);
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .features-grid-detailed {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .feature-box-d {
+        text-align: center;
+        padding: 2rem;
+        border: 1px solid #ddd;
+        background: #fff;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      .feature-box-d::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: var(--header-orange);
+        transition: width 0.3s ease;
+      }
+
+      .feature-box-d:hover::after {
+        width: 100%;
+      }
+
+      .feature-box-d:hover {
+        border-color: var(--header-blue);
+      }
+
+      .feature-box-d i {
+        font-size: 3rem;
+        color: var(--header-blue);
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-box-d h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: var(--theme-black);
+        font-weight: 700;
+      }
+
+      /* 8. Awards Section */
+      .awards-section {
+        padding: 5rem 5%;
+        background: #fff;
+        text-align: center;
+      }
+
+      .awards-section h2 {
+        color: var(--header-blue);
+        margin-bottom: 0.5rem;
+        font-size: 2.5rem;
+      }
+
+      .awards-grid {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-top: 3rem;
+      }
+
+      .award-badge {
+        width: 220px;
+        height: auto;
+        min-height: 220px;
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+        border: 1px solid rgba(213, 160, 33, 0.3);
+        border-radius: 16px;
+        padding: 2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .award-badge::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--header-orange);
+      }
+
+      .award-badge:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(213, 160, 33, 0.2);
+        border-color: var(--header-orange);
+      }
+
+      .award-badge i {
+        font-size: 3rem;
+        color: var(--header-blue);
+        margin-bottom: 1rem;
+      }
+
+      .award-badge span {
+        font-weight: 700;
+        color: var(--theme-black);
+        font-size: 1.1rem;
+        line-height: 1.4;
+        position: relative;
+        z-index: 2;
+        transition: color 0.3s;
+      }
+
+      .award-bg-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 0;
+      }
+
+      .award-badge::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 1;
+      }
+
+      .award-badge:hover .award-bg-img,
+      .award-badge:hover::after {
+        opacity: 1;
+      }
+
+      .award-badge:hover i,
+      .award-badge:hover span {
+        color: white;
+        z-index: 2;
+      }
+
+      /* 9. FAQ Section */
+      .faq-section {
+        padding: 5rem 5%;
+        background: #f4f7f6;
+      }
+
+      .faq-section .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .faq-section .section-header h2 {
+        font-size: 2.5rem;
+        color: var(--header-blue);
+        margin-bottom: 0.5rem;
+        font-weight: 800;
+      }
+
+      .faq-section .section-header p {
+        color: var(--header-blue);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .faq-container {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: flex-start;
+      }
+
+      /* Accordion */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .faq-item {
+        background: var(--white);
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .faq-question {
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text-body);
+        font-size: 1.1rem;
+        transition: background 0.3s;
+      }
+
+      .faq-question:hover {
+        background: #fafafa;
+      }
+
+      /* Circle Icon */
+      .faq-icon-wrapper {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        /* Added for robustness */
+        background: var(--header-orange);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: 0.3s ease;
+        flex-shrink: 0;
+        /* Added to prevent shrinking */
+      }
+
+      .faq-item.active .faq-icon-wrapper {
+        transform: rotate(45deg);
+        background: var(--header-blue);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.3s ease,
+          padding 0.3s ease,
+          opacity 0.3s ease;
+        padding: 0 2rem;
+        opacity: 0;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .faq-item.active .faq-answer {
+        padding-bottom: 1.5rem;
+        opacity: 1;
+      }
+
+      /* Right Side Form */
+      .faq-form-card {
+        text-align: center;
+        padding: 2.5rem 2rem;
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        position: relative;
+      }
+
+      .faq-img {
+        max-width: 180px;
+        margin: 0 auto 1.5rem;
+        display: block;
+      }
+
+      .faq-form-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        color: var(--header-blue);
+        font-weight: 800;
+      }
+
+      .faq-form-card p {
+        font-size: 0.95rem;
+        color: #888;
+        margin-bottom: 2rem;
+      }
+
+      .faq-input-group {
+        text-align: left;
+        margin-bottom: 1.5rem;
+      }
+
+      .faq-input-group label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #aaa;
+      }
+
+      .faq-input-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        outline: none;
+        transition: 0.3s;
+        font-family: inherit;
+        color: var(--dark);
+      }
+
+      .faq-input-group input:focus {
+        border-color: #d2b93a;
+      }
+
+      .faq-btn {
+        background: var(--header-orange);
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 1rem;
+      }
+
+      .faq-btn:hover {
+        background: var(--header-blue);
+        box-shadow: 0 5px 20px rgba(4, 28, 50, 0.3);
+      }
+
+      /* 10. CTA Section */
+      .cta-section {
+        background: var(--header-orange);
+        color: var(--theme-black);
+        text-align: center;
+        padding: 4rem 5%;
+        position: relative;
+      }
+
+      .cta-section h2 {
+        color: var(--theme-black);
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: 900;
+      }
+
+      .cta-section p {
+        color: #333;
+        margin-bottom: 2rem;
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-section .btn {
+        background: var(--theme-black);
+        color: var(--white);
+        border: none;
+        padding: 1rem 2rem;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .cta-section .btn:hover {
+        background: var(--header-blue);
+        color: var(--white);
+      }
+
+      /* 11. Contact Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.8);
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .modal.show {
+        display: flex;
+        opacity: 1;
+      }
+
+      .modal-content {
+        background-color: var(--white);
+        margin: auto;
+        padding: 2.5rem;
+        border: 4px solid var(--header-orange);
+        width: 90%;
+        max-width: 500px;
+        position: relative;
+        transform: translateY(-50px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .modal.show .modal-content {
+        transform: translateY(0);
+      }
+
+      .close-btn {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        position: absolute;
+        right: 1.5rem;
+        top: 1rem;
+        transition: color 0.2s;
+      }
+
+      .close-btn:hover {
+        color: var(--header-blue);
+      }
+
+      .modal h2 {
+        color: var(--header-blue);
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-size: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--theme-black);
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        font-family: "Inter", sans-serif;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--header-blue);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 1rem;
+        background: var(--header-blue);
+        color: white;
+        border: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .submit-btn:hover {
+        background: var(--header-orange);
+        color: var(--theme-black);
+      }
+
+      /* =========================================
+           12. FOOTER STYLES (From Source)
+           ========================================= */
+      .main-footer {
+        position: relative;
+        background-color: var(--header-blue);
+        color: #e3f2fd;
+        overflow: hidden;
+        margin-top: auto;
+      }
+
+      .footer-top-strip {
+        height: 6px;
+        background: var(--header-orange);
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+
+      .main-footer .container {
+        padding-top: 80px;
+        padding-bottom: 30px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .footer-logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+
+      .footer-logo-img {
+        height: 60px;
+        width: auto;
+        border-radius: 12px;
+        display: block;
+      }
+
+      .footer-logo-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .footer-main-text {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-sub-text {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-top: 2px;
+      }
+
+      .footer-col p {
+        font-size: 15px;
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 25px;
+        color: white;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 15px;
+      }
+
+      .f-social-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: white;
+        transition: 0.3s;
+      }
+
+      .f-social-icon:hover {
+        background: var(--header-orange);
+        color: var(--dark);
+        transform: translateY(-3px);
+      }
+
+      .footer-heading {
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-heading::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--header-orange);
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+
+      .footer-links a {
+        color: #e3f2fd;
+        font-size: 15px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-links a:hover {
+        color: var(--header-orange);
+        padding-left: 5px;
+      }
+
+      .footer-links a::before {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 12px;
+        color: var(--header-orange);
+      }
+
+      .contact-list li {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+      }
+
+      .contact-list i {
+        color: var(--header-orange);
+        font-size: 18px;
+        margin-top: 4px;
+      }
+
+      .contact-list span {
+        font-size: 15px;
+        color: #e3f2fd;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 30px;
+        text-align: center;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* Mobile Menu Styles */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: white;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transform: translateY(-100%);
+        transition: 0.5s ease-in-out;
+        overflow-y: auto;
+      }
+
+      .mobile-menu.active {
+        transform: translateY(0);
+      }
+
+      .m-link {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--dark);
+        cursor: pointer;
+        display: block;
+        text-decoration: none;
+      }
+
+      .close-menu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 30px;
+        cursor: pointer;
+        color: var(--header-blue);
+      }
+
+      .m-dropdown-wrapper {
+        text-align: center;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .m-dropdown-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .m-dropdown-trigger i {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .m-dropdown-trigger.active i {
+        transform: rotate(180deg);
+        color: var(--header-orange);
+      }
+
+      .m-dropdown-list {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 15px;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 20px;
+        width: 100%;
+        border: 1px solid #eee;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .m-dropdown-list.show {
+        display: flex;
+      }
+
+      .m-sub-link {
+        font-size: 16px;
+        color: var(--text-body);
+        font-weight: 500;
+        transition: 0.3s;
+        text-decoration: none;
+        display: block;
+      }
+
+      .m-sub-link:hover,
+      .m-sub-link:active {
+        color: var(--header-orange);
+        transform: translateX(5px);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* =========================================
+           13. RESPONSIVE MEDIA QUERIES (Combined)
+           ========================================= */
+
+      /* =========================================
+           13. RESPONSIVE MEDIA QUERIES (COMPREHENSIVE)
+           ========================================= */
+
+      /* --- Tablet & Small Desktop (Max 1024px) --- */
+      @media (max-width: 1024px) {
+        .container {
+          padding: 0 20px;
+        }
+
+        /* Navigation */
+        .nav-link {
+          padding: 0 12px;
+          font-size: 14px;
+        }
+
+        /* Hero */
+        .slide-content h1 {
+          font-size: 3.5rem;
+        }
+
+        /* Story Section */
+        .story-container {
+          gap: 3rem;
+        }
+
+        /* Director */
+        .director-container {
+          gap: 2rem;
+        }
+
+        /* Impact Stats */
+        .impact-grid {
+          gap: 1.5rem;
+        }
+      }
+
+      /* --- Tablet (Max 992px) --- */
+      @media (max-width: 992px) {
+        /* Header & Nav */
+        .logo-wrapper {
+          width: 250px;
+          padding-right: 40px;
+        }
+
+        .nav-wrapper {
+          display: none;
+          /* Switch to Hamburger */
+        }
+
+        .hamburger {
+          display: block;
+          color: white;
+          /* Visible on blue background */
+        }
+
+        .hamburger i {
+          font-size: 28px;
+        }
+
+        /* Sections Grid Adjustments */
+        .features-grid-detailed,
+        .mvv-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+
+        /* Growth Graph - Switch to Vertical Layout for Tablet/Mobile */
+        .growth-svg,
+        .node-2023,
+        .growth-node:last-of-type {
+          display: none !important;
+        }
+
+        .growth-container {
+          height: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+          padding-left: 2rem;
+          border-left: 3px solid var(--theme-gray);
+          margin-top: 2rem;
+        }
+
+        .growth-card {
+          position: relative;
+          width: 100%;
+          max-width: 100%;
+          transform: none !important;
+          opacity: 1 !important;
+          top: auto !important;
+          left: auto !important;
+          bottom: auto !important;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+          margin-left: 1rem;
+        }
+
+        /* FAQ */
+        .faq-container {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .faq-form-card {
+          max-width: 500px;
+          margin: 0 auto;
+        }
+      }
+
+      /* --- Mobile (Max 768px) --- */
+      @media (max-width: 768px) {
+        /* Header */
+        .main-header {
+          height: 70px;
+        }
+
+        /* Hero */
+        .hero-carousel {
+          height: 70vh;
+          min-height: 500px;
+        }
+
+        .slide-content h1 {
+          font-size: 3rem;
+        }
+
+        /* Story Section */
+        .story-container {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .story-img {
+          order: -1;
+          /* Image on top */
+          max-width: 500px;
+          margin: 0 auto;
+        }
+
+        /* Director Section */
+        .director-container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .director-content blockquote {
+          border-left: none;
+          border-top: 3px solid var(--header-blue);
+          padding-top: 1.5rem;
+          padding-left: 0;
+        }
+
+        /* Impact Stats */
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* Features */
+        .features-grid-detailed,
+        .mvv-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Footer */
+        .footer-col:nth-child(4) {
+          display: block;
+          /* Show all columns but stacked */
+        }
+      }
+
+      /* --- Small Mobile (Max 600px) --- */
+      @media (max-width: 600px) {
+        /* Header Changes for Mobile */
+        .main-header {
+          height: 60px;
+          background: var(--white);
+          /* White background on mobile as per original code preference */
+          border-bottom: 2px solid var(--header-blue);
+        }
+
+        .hamburger {
+          color: var(--header-blue);
+          /* Dark icon on white bg */
+        }
+
+        .main-header-inner {
+          padding: 0 15px 0 0;
+        }
+
+        .logo-wrapper {
+          width: auto;
+          flex-grow: 1;
+          clip-path: none;
+          background: transparent;
+          padding-right: 0;
+          padding-left: 15px;
+        }
+
+        .logo-img {
+          height: 45px;
+        }
+
+        .logo-main {
+          font-size: 20px;
+        }
+
+        .logo-sub {
+          font-size: 11px;
+        }
+
+        /* Ticker */
+        .info-ticker {
+          display: block;
+          /* Ensure ticker is visible */
+          font-size: 12px;
+          padding: 15px 0;
+        }
+
+        .ticker-socials {
+          display: none;
+          /* Hide socials in ticker on very small screens to save space */
+        }
+
+        /* Typography Scaling */
+        h1 {
+          font-size: 2.5rem !important;
+        }
+
+        h2 {
+          font-size: 2rem !important;
+        }
+
+        p {
+          font-size: 1rem !important;
+        }
+
+        /* Hero */
+        .hero-carousel {
+          height: 60vh;
+          min-height: 400px;
+        }
+
+        .slide-content h1 {
+          font-size: 2.2rem !important;
+          /* Force override */
+        }
+
+        /* Impact Stats */
+        .impact-grid {
+          grid-template-columns: 1fr;
+          /* Stack singly */
+        }
+
+        /* Footer */
+        .footer-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .footer-heading::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .footer-socials,
+        .footer-links a,
+        .contact-list li {
+          justify-content: center;
+        }
+
+        .footer-logo-container {
+          justify-content: center;
+        }
+
+        /* Awards */
+        .awards-grid {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .award-badge {
+          width: 100%;
+          max-width: 320px;
+        }
+
+        /* Hide Get In Touch section on Mobile */
+        .footer-col:nth-child(4) {
+          display: none;
+        }
+      }
+
+      /* --- Ultra Small (Max 375px) --- */
+      @media (max-width: 375px) {
+        .logo-main {
+          font-size: 18px;
+        }
+
+        .logo-img {
+          height: 35px;
+        }
+
+        .slide-content h1 {
+          font-size: 1.8rem !important;
+        }
+
+        .btn-primary {
+          padding: 0.8rem 1.5rem;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* =========================================
+       14. FINAL RESPONSIVE SAFEGUARDS (Strict Fixes)
+       ========================================= */
+
+      /* Fix potential horizontal scroll on Windows Desktop caused by 100vw */
+      .hero-carousel {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      /* Ensure images preserve aspect ratio */
+      img,
+      video,
+      svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Global box sizing safeguard (just in case) */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* Prevent horizontal overflow globally */
+      html,
+      body {
+        overflow-x: hidden;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Ultra-Wide Screen Handling (2560px+) */
+      @media (min-width: 2000px) {
+        .container,
+        .container-footer {
+          max-width: 1600px;
+          /* Allow wider content on huge screens */
+        }
+
+        body {
+          font-size: 1.1rem;
+          /* Slight scaling for readability */
+        }
+
+        .slide-content h1 {
+          font-size: 5rem;
+        }
+      }
+
+      /* --- HIDE ALL GROWTH NODES AT 768PX --- */
+      @media (max-width: 768px) {
+        .growth-node {
+          display: none !important;
+        }
+      }
+
+      /* --- STRICT FIX FOR 2023 NODE --- */
+      @media (max-width: 991px) {
+        .growth-node.node-2023 {
+          display: none !important;
+        }
+
+        .growth-node.node-2023::before,
+        .growth-node.node-2023::after {
+          content: none !important;
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="main-header">
+        <div class="main-header-inner">
+          <div class="logo-wrapper">
+            <a href="index.html" class="logo">
+              <img src="assets\mentor-logo.jpeg" alt="Logo" class="logo-img" />
+              <div class="logo-text-group">
+                <span class="logo-main">MENTOR</span>
+                <span class="logo-sub">ACADEMY</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="nav-wrapper">
+            <ul class="nav-menu">
+              <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="about.html" class="nav-link">About</a>
+              </li>
+              <li class="nav-item">
+                <a href="programs.html" class="nav-link">Programs</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link"
+                  >Destinations <i class="fa-solid fa-angle-down"></i
+                ></a>
+                <div class="dropdown-menu">
+                  <a href="malaysia.html" class="dropdown-item"
+                    >Study in Malaysia</a
+                  >
+                  <a href="singapore.html" class="dropdown-item"
+                    >Study in Singapore</a
+                  >
+                  <a href="UK.html" class="dropdown-item">Study in UK</a>
+                  <a href="europe.html" class="dropdown-item"
+                    >Study in Europe</a
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <button class="hamburger" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-ticker">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="close-menu" id="closeBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+      <a href="index.html" class="m-link">Home</a>
+      <a href="about.html" class="m-link">About</a>
+      <a href="programs.html" class="m-link">Programs</a>
+
+      <div class="m-dropdown-wrapper">
+        <div class="m-link m-dropdown-trigger" id="mDropdownTrigger">
+          Destinations <i class="fa-solid fa-angle-down"></i>
+        </div>
+        <div class="m-dropdown-list" id="mDropdownList">
+          <a href="malaysia.html" class="m-sub-link">Study in Malaysia</a>
+          <a href="singapore.html" class="m-sub-link">Study in Singapore</a>
+          <a href="UK.html" class="m-sub-link">Study in UK</a>
+          <a href="europe.html" class="m-sub-link">Study in Europe</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div id="about-hero-carousel" class="hero-carousel">
+        <div class="slide active">
+          <div
+            class="slide-bg"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&quot;);
+            "
+          ></div>
+          <div class="overlay"></div>
+          <div class="slide-content container">
+            <h1 class="split-text" style="color: var(--header-orange)">
+              A Decade of<br />Excellence
+            </h1>
+            <p>
+              Empowering students to achieve their global education dreams since
+              2013.
+            </p>
+            <div class="btn-wrapper">
+              <button
+                class="btn btn-primary"
+                onclick="
+                  document
+                    .querySelector('.story-section')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              >
+                Our Story
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div
+            class="slide-bg"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2000&quot;);
+            "
+          ></div>
+          <div class="overlay"></div>
+          <div class="slide-content container">
+            <h1 class="split-text" style="color: var(--header-orange)">
+              Global<br />Network
+            </h1>
+            <p>
+              Partnered with 450+ prestigious universities across the USA, UK,
+              Canada, and Europe.
+            </p>
+            <div class="btn-wrapper">
+              <button
+                class="btn btn-primary"
+                onclick="
+                  document
+                    .querySelector('.mvv-section')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              >
+                Our Philosophy
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div
+            class="slide-bg"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2000&quot;);
+            "
+          ></div>
+          <div class="overlay"></div>
+          <div class="slide-content container">
+            <h1 class="split-text" style="color: var(--header-orange)">
+              Expert<br />Guidance
+            </h1>
+            <p>
+              A dedicated team of counselors committed to your academic
+              professional success.
+            </p>
+            <div class="btn-wrapper">
+              <button
+                class="btn btn-primary"
+                onclick="
+                  document
+                    .querySelector('.faq-section')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              >
+                See FAQs
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-indicators">
+          <div class="indicator active" data-index="0">
+            <div class="progress-bar"></div>
+          </div>
+          <div class="indicator" data-index="1">
+            <div class="progress-bar"></div>
+          </div>
+          <div class="indicator" data-index="2">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="story-section">
+        <div class="container story-container">
+          <div class="story-text reveal">
+            <h6></h6>
+            <h2>A Decade of Excellence in Global Education</h2>
+            <p>
+              Founded in 2013, Mentor Academy began with a singular mission: to
+              bridge the gap between ambitious students and world-class
+              universities.
+            </p>
+            <p>
+              Over the last decade, we have evolved from a small counseling
+              center into a premier overseas education consultancy, helping over
+              3,600 students realize their dreams.
+            </p>
+          </div>
+          <div class="story-img reveal">
+            <img
+              src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070"
+              alt="Our Story"
+            />
+            <div class="year-badge">Est. 2013</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="growth-section" id="growth-section">
+        <div class="container">
+          <div
+            class="section-header"
+            style="text-align: center; margin-bottom: 4rem"
+          >
+            <h2>Our Growth Journey</h2>
+          </div>
+          <div class="growth-container">
+            <svg
+              class="growth-svg"
+              viewBox="0 0 1200 600"
+              preserveAspectRatio="none"
+            >
+              <path
+                class="growth-path"
+                d="M60,480 Q180,480 300,390 T600,300 T900,180 T1140,60"
+              />
+            </svg>
+            <div class="growth-node" style="left: 5%; top: 80%"></div>
+            <div class="growth-card" style="left: 5%; bottom: 25%; opacity: 0">
+              <h3>2013</h3>
+              <h4>The Beginning</h4>
+              <p>Started as a small office with 2 counselors.</p>
+            </div>
+            <div class="growth-node" style="left: 25%; top: 65%"></div>
+            <div class="growth-card" style="left: 25%; top: 70%; opacity: 0">
+              <h3>2015</h3>
+              <h4>First Milestone</h4>
+              <p>Successfully placed 100 students in top UK universities.</p>
+            </div>
+            <div class="growth-node" style="left: 50%; top: 50%"></div>
+            <div class="growth-card" style="left: 50%; bottom: 55%; opacity: 0">
+              <h3>2018</h3>
+              <h4>Expansion</h4>
+              <p>Opened branches in Mumbai and Bangalore.</p>
+            </div>
+            <div class="growth-node" style="left: 75%; top: 30%"></div>
+            <div class="growth-card" style="left: 75%; top: 35%; opacity: 0">
+              <h3>2021</h3>
+              <h4>Going Digital</h4>
+              <p>Launched online counseling platform.</p>
+            </div>
+            <div
+              class="growth-node node-2023"
+              style="left: 95%; top: 10%"
+            ></div>
+            <div class="growth-card" style="left: 95%; bottom: 95%; opacity: 0">
+              <h3>2023</h3>
+              <h4>Global Reach</h4>
+              <p>Celebrated 3,500+ successful placements.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mvv-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 style="text-align: center; margin-bottom: 3rem">
+              Our Core Philosophy
+            </h2>
+          </div>
+          <div class="mvv-grid">
+            <div class="mvv-card reveal">
+              <div class="mvv-icon"><i class="fas fa-rocket"></i></div>
+              <h3>Our Mission</h3>
+              <p>
+                To provide transparent, expert, and personalized guidance to
+                every student aspiring for global education.
+              </p>
+            </div>
+            <div class="mvv-card reveal">
+              <div class="mvv-icon"><i class="fas fa-eye"></i></div>
+              <h3>Our Vision</h3>
+              <p>
+                To be the most trusted global education partner, known for
+                integrity and student success.
+              </p>
+            </div>
+            <div class="mvv-card reveal">
+              <div class="mvv-icon"><i class="fas fa-heart"></i></div>
+              <h3>Our Values</h3>
+              <p>
+                Integrity, Student-Centricity, Excellence, and Innovation in
+                every step of the process.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="director-section">
+        <div class="container director-container">
+          <div class="director-img reveal">
+            <img
+              src="https://images.unsplash.com/photo-1562788869-4ed32648eb72?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Director"
+            />
+          </div>
+          <div class="director-content reveal">
+            <h2>Director's Message</h2>
+            <blockquote>
+              "At Mentor Academy, we don't just process applications; we build
+              careers. We understand that studying abroad is more than just a
+              degree—it's a life-changing experience."
+            </blockquote>
+            <h3>- Dr. Rajesh Kumar</h3>
+          </div>
+        </div>
+      </section>
+
+      <section class="impact-section reveal">
+        <div class="container">
+          <div class="impact-grid">
+            <div class="impact-item">
+              <h3>3500+</h3>
+              <p>Students Placed</p>
+            </div>
+            <div class="impact-item">
+              <h3>98%</h3>
+              <p>Visa Success Rate</p>
+            </div>
+            <div class="impact-item">
+              <h3>$5M+</h3>
+              <p>Scholarships Secured</p>
+            </div>
+            <div class="impact-item">
+              <h3>450+</h3>
+              <p>University Partners</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-detailed">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2>Why Students Trust Us</h2>
+          </div>
+          <div class="features-grid-detailed">
+            <div class="feature-box-d reveal">
+              <i class="fas fa-check-circle"></i>
+              <h4>98% Visa Success</h4>
+              <p>Meticulous documentation ensures high approval rates.</p>
+            </div>
+            <div class="feature-box-d reveal">
+              <i class="fas fa-university"></i>
+              <h4>450+ Universities</h4>
+              <p>Direct partnerships with top-tier institutions.</p>
+            </div>
+            <div class="feature-box-d reveal">
+              <i class="fas fa-hand-holding-usd"></i>
+              <h4>Scholarship Support</h4>
+              <p>We help you apply for merit-based financial aid.</p>
+            </div>
+            <div class="feature-box-d reveal">
+              <i class="fas fa-user-friends"></i>
+              <h4>Alumni Network</h4>
+              <p>Connect with our past students studying abroad.</p>
+            </div>
+            <div class="feature-box-d reveal">
+              <i class="fas fa-file-contract"></i>
+              <h4>Transparent Process</h4>
+              <p>No hidden costs. Informed at every step.</p>
+            </div>
+            <div class="feature-box-d reveal">
+              <i class="fas fa-plane-departure"></i>
+              <h4>Post-Landing Support</h4>
+              <p>Airport pickup to accommodation assistance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="awards-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <h2>Awards & Accreditations</h2>
+            <p>
+              Recognized for excellence in international education counseling.
+            </p>
+          </div>
+          <div class="awards-grid">
+            <div class="award-badge">
+              <img
+                src="https://images.unsplash.com/photo-1578269174936-2709b6aeb913?q=80&w=600"
+                class="award-bg-img"
+                alt="Trophy"
+              />
+              <i class="fas fa-trophy"></i
+              ><span>Best Consultancy<br />South India 2022</span>
+            </div>
+            <div class="award-badge">
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600"
+                class="award-bg-img"
+                alt="Top Advisors"
+              />
+              <i class="fas fa-award"></i
+              ><span>Top 10 Education<br />Advisors 2023</span>
+            </div>
+            <div class="award-badge">
+              <img
+                src="./assets/airc.webp"
+                class="award-bg-img"
+                alt="Certified"
+              />
+              <i class="fas fa-certificate"></i><span>AIRC<br />Certified</span>
+            </div>
+            <div class="award-badge">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600"
+                class="award-bg-img"
+                alt="Stars"
+              />
+              <i class="fas fa-star"></i
+              ><span>5-Star Rated<br />Google Reviews</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section reveal" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Click Here to buy now.</p>
+          </div>
+          <div class="faq-container">
+            <div class="faq-list" id="faqListContainer">
+              <div class="faq-item">
+                <div class="faq-question">
+                  What is Feedback?
+                  <div class="faq-icon-wrapper">
+                    <i class="fas fa-plus"></i>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    Feedback is a process in which information about the past or
+                    the present influences the same phenomenon in the present or
+                    future. It helps in improvement and growth.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-question">
+                  Why should your organization use Feedback Application?
+                  <div class="faq-icon-wrapper">
+                    <i class="fas fa-plus"></i>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    Using a feedback application helps streamline communication,
+                    gather valuable insights from employees or customers, and
+                    make data-driven decisions to improve services.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-question">
+                  How to Contact Us?
+                  <div class="faq-icon-wrapper">
+                    <i class="fas fa-plus"></i>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    You can contact us via the form on the right, or email us at
+                    info@mentoracademy.edu, or call us at +91 98765 43210.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-question">
+                  Trust Level of Feedback Application?
+                  <div class="faq-icon-wrapper">
+                    <i class="fas fa-plus"></i>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    Our application is secured with end-to-end encryption and
+                    complies with international data privacy standards to ensure
+                    your data remains confidential.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-question">
+                  What is the application process?
+                  <div class="faq-icon-wrapper">
+                    <i class="fas fa-plus"></i>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    The process is simple: Sign up, choose your preferred
+                    university, submit documents, and our counselors will guide
+                    you through the rest.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-form-card">
+              <img
+                src="https://img.freepik.com/free-vector/faqs-concept-illustration_114360-5235.jpg?w=740&t=st=1705654321~exp=1705654921~hmac=123"
+                alt="Any Question"
+                class="faq-img"
+                style="
+                  border-radius: 50%;
+                  object-fit: cover;
+                  height: 180px;
+                  width: 180px;
+                "
+              />
+
+              <h3>Any Question?</h3>
+              <p>You can ask anything you want to know about Mentor Academy.</p>
+
+              <div class="faq-input-group">
+                <label>Let me know.</label>
+                <input type="text" id="newFaqInput" placeholder="Enter Here" />
+              </div>
+
+              <button class="faq-btn" id="newFaqBtn">Sent</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container reveal">
+          <h2>Ready to Start Your Journey?</h2>
+          <p>
+            Book a free consultation with our experts today and take the first
+            step towards your global education.
+          </p>
+          <a href="contact.html" class="btn btn-primary">Get Started</a>
+        </div>
+      </section>
+
+      <div id="contactModal" class="modal">
+        <div class="modal-content">
+          <span class="close-btn">&times;</span>
+          <h2>Get In Touch</h2>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="john@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+1 234 567 8900"
+              />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="How can we help you?"
+                required
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="submit-btn"
+              onclick="
+                event.preventDefault();
+                alert('Thank you! We will contact you soon.');
+                document
+                  .getElementById('contactModal')
+                  .classList.remove('show');
+                setTimeout(
+                  () =>
+                    (document.getElementById('contactModal').style.display =
+                      'none'),
+                  300,
+                );
+              "
+            >
+              Submit Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="main-footer" id="contact">
+      <div class="footer-top-strip"></div>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#" class="footer-logo-container">
+              <img
+                src="assets\mentor-logo.jpeg"
+                alt="Logo"
+                class="footer-logo-img"
+              />
+              <div class="footer-logo-text">
+                <span class="footer-main-text">MENTOR</span>
+                <span class="footer-sub-text">ACADEMY</span>
+              </div>
+            </a>
+            <p>
+              Empowering students to achieve their global education dreams. With
+              over 12 years of experience, we connect you to the best
+              universities worldwide.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-pinterest"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="programs.html">Programs</a></li>
+              <li><a href="blogs.html">Blog</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Destinations</h4>
+            <ul class="footer-links">
+              <li><a href="malaysia.html">Study in Malaysia</a></li>
+              <li><a href="singapore.html">Study in Singapore</a></li>
+              <li><a href="UK.html">Study in UK</a></li>
+              <li><a href="europe.html">Study in Europe</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Get in Touch</h4>
+            <ul class="contact-list">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Madhapur, 100 ft road, Hyderabad, Telangana, 500081</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 98765 43210</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@mentoracademy.edu</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          &copy; 2026 Mentor Academy Consultancy Services. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+      // --- 1. Mobile Menu Logic ---
+      const menuBtn = document.getElementById("menuBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (menuBtn && closeBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.classList.add("active");
+        });
+        closeBtn.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+        });
+      }
+
+      // --- 2. Mobile Dropdown Toggle ---
+      const mDropdownTrigger = document.getElementById("mDropdownTrigger");
+      const mDropdownList = document.getElementById("mDropdownList");
+
+      if (mDropdownTrigger && mDropdownList) {
+        mDropdownTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          mDropdownList.classList.toggle("show");
+          mDropdownTrigger.classList.toggle("active");
+        });
+      }
+
+      // --- 3. Modal Logic ---
+      const modal = document.getElementById("contactModal");
+      const btn = document.getElementById("openModalBtn");
+      const span = document.getElementsByClassName("close-btn")[0];
+
+      if (btn && modal && span) {
+        btn.onclick = function () {
+          modal.style.display = "flex";
+          setTimeout(() => {
+            modal.classList.add("show");
+          }, 10);
+        };
+        span.onclick = function () {
+          modal.classList.remove("show");
+          setTimeout(() => {
+            modal.style.display = "none";
+          }, 300);
+        };
+        window.onclick = function (event) {
+          if (event.target == modal) {
+            modal.classList.remove("show");
+            setTimeout(() => {
+              modal.style.display = "none";
+            }, 300);
+          }
+        };
+      }
+
+      // --- 4. FAQ Accordion Logic ---
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach((item) => {
+        const question = item.querySelector(".faq-question");
+        question.addEventListener("click", () => {
+          // Toggle current item
+          const isActive = item.classList.contains("active");
+
+          // Close all others
+          faqItems.forEach((other) => {
+            if (other !== item) {
+              other.classList.remove("active");
+              other.querySelector(".faq-answer").style.maxHeight = null;
+            }
+          });
+
+          if (!isActive) {
+            item.classList.add("active");
+            const answer = item.querySelector(".faq-answer");
+            answer.style.maxHeight = answer.scrollHeight + "px";
+          } else {
+            item.classList.remove("active");
+            const answer = item.querySelector(".faq-answer");
+            answer.style.maxHeight = null;
+          }
+        });
+      });
+
+      // --- 5. Add New Question Logic (Added Feature) ---
+      const newFaqInput = document.getElementById("newFaqInput");
+      const newFaqBtn = document.getElementById("newFaqBtn");
+      const faqListContainer = document.getElementById("faqListContainer");
+
+      if (newFaqInput && newFaqBtn && faqListContainer) {
+        newFaqBtn.addEventListener("click", () => {
+          const questionText = newFaqInput.value.trim();
+
+          if (questionText === "") {
+            alert("Please enter a question.");
+            return;
+          }
+
+          // Create the new FAQ Item
+          const newItem = document.createElement("div");
+          newItem.classList.add("faq-item");
+
+          // Set Inner HTML structure
+          newItem.innerHTML = `
+            <div class="faq-question">
+              ${questionText}
+              <div class="faq-icon-wrapper"><i class="fas fa-plus"></i></div>
+            </div>
+            <div class="faq-answer">
+              <p>Thank you for your question. Our team will review and answer it shortly.</p>
+            </div>
+          `;
+
+          // Add Click Event Listener to the new item (so it opens/closes)
+          const questionDiv = newItem.querySelector(".faq-question");
+          questionDiv.addEventListener("click", () => {
+            const isActive = newItem.classList.contains("active");
+
+            // Close others
+            document.querySelectorAll(".faq-item").forEach((other) => {
+              if (other !== newItem) {
+                other.classList.remove("active");
+                other.querySelector(".faq-answer").style.maxHeight = null;
+              }
+            });
+
+            if (!isActive) {
+              newItem.classList.add("active");
+              const answer = newItem.querySelector(".faq-answer");
+              answer.style.maxHeight = answer.scrollHeight + "px";
+            } else {
+              newItem.classList.remove("active");
+              const answer = newItem.querySelector(".faq-answer");
+              answer.style.maxHeight = null;
+            }
+          });
+
+          // Append to the list
+          faqListContainer.appendChild(newItem);
+
+          // Clear input
+          newFaqInput.value = "";
+        });
+      }
+
+      // --- 6. GSAP & Carousel Logic ---
+      document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const slideDuration = 5;
+        let currentIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const indicators = document.querySelectorAll(".indicator");
+        const totalSlides = slides.length;
+
+        function initCarousel() {
+          gsap.set(".slide-bg", { scale: 1.2 });
+          gsap.set(".slide-content h1", { y: 50, opacity: 0 });
+          gsap.set(".slide-content p", { y: 30, opacity: 0 });
+          gsap.set(".slide-content .btn", { y: 30, opacity: 0 });
+          if (slides.length > 0) animateSlideIn(0);
+        }
+
+        function animateSlideIn(index) {
+          const slide = slides[index];
+          const indicatorBar = indicators[index].querySelector(".progress-bar");
+          slide.classList.add("active");
+          indicators[index].classList.add("active");
+
+          gsap.fromTo(
+            slide.querySelector(".slide-bg"),
+            { scale: 1.2 },
+            { scale: 1, duration: slideDuration + 1, ease: "power1.out" },
+          );
+
+          const tl = gsap.timeline();
+          tl.to(slide.querySelector("h1"), {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "power3.out",
+          })
+            .to(
+              slide.querySelector("p"),
+              { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
+              "-=0.6",
+            )
+            .to(
+              slide.querySelectorAll(".btn"),
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: "back.out(1.7)",
+              },
+              "-=0.6",
+            );
+
+          gsap.fromTo(
+            indicatorBar,
+            { width: "0%" },
+            {
+              width: "100%",
+              duration: slideDuration,
+              ease: "linear",
+              onComplete: nextSlide,
+            },
+          );
+        }
+
+        function animateSlideOut(index) {
+          const slide = slides[index];
+          const indicatorBar = indicators[index].querySelector(".progress-bar");
+          slide.classList.remove("active");
+          indicators[index].classList.remove("active");
+
+          gsap.set(slide.querySelector(".slide-bg"), { scale: 1.2 });
+          gsap.to(slide.querySelector("h1"), {
+            y: -30,
+            opacity: 0,
+            duration: 0.5,
+          });
+          gsap.to(slide.querySelector("p"), {
+            y: -20,
+            opacity: 0,
+            duration: 0.5,
+          });
+          gsap.to(slide.querySelectorAll(".btn"), {
+            y: -20,
+            opacity: 0,
+            duration: 0.5,
+          });
+
+          gsap.killTweensOf(indicatorBar);
+          gsap.set(indicatorBar, { width: "0%" });
+        }
+
+        function nextSlide() {
+          animateSlideOut(currentIndex);
+          currentIndex = (currentIndex + 1) % totalSlides;
+          animateSlideIn(currentIndex);
+        }
+
+        function goToSlide(index) {
+          if (index === currentIndex) return;
+          const activeBar =
+            indicators[currentIndex].querySelector(".progress-bar");
+          gsap.killTweensOf(activeBar);
+          animateSlideOut(currentIndex);
+          currentIndex = index;
+          animateSlideIn(currentIndex);
+        }
+
+        indicators.forEach((indicator) => {
+          indicator.addEventListener("click", () => {
+            const index = parseInt(indicator.getAttribute("data-index"));
+            goToSlide(index);
+          });
+        });
+
+        if (slides.length > 0) initCarousel();
+
+        // Scroll Reveals
+        gsap.utils.toArray(".reveal").forEach((element) => {
+          gsap.fromTo(
+            element,
+            { y: 50, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 1,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: element,
+                start: "top 85%",
+                toggleActions: "play none none reverse",
+              },
+            },
+          );
+        });
+
+        // Growth Graph Animation
+        const growthSection = document.querySelector("#growth-section");
+        const path = document.querySelector(".growth-path");
+
+        if (growthSection && path && window.innerWidth > 900) {
+          const length = path.getTotalLength();
+          gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+          gsap.set(".growth-node", { scale: 0, opacity: 0 });
+          gsap.set(".growth-card", { y: 30, opacity: 0, xPercent: -50 });
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: "#growth-section",
+              start: "top 70%",
+              end: "bottom 80%",
+              toggleActions: "play none none reverse",
+            },
+          });
+
+          tl.to(path, {
+            strokeDashoffset: 0,
+            duration: 2,
+            ease: "power1.inOut",
+          })
+            .to(
+              ".growth-node",
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.5,
+                stagger: 0.3,
+                ease: "back.out(1.7)",
+              },
+              "-=1.5",
+            )
+            .to(
+              ".growth-card",
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.6,
+                stagger: 0.3,
+                ease: "power2.out",
+              },
+              "-=1.6",
+            );
+        } else if (growthSection) {
+          gsap.fromTo(
+            ".growth-node",
+            { scale: 0, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.2,
+              scrollTrigger: { trigger: "#growth-section", start: "top 80%" },
+            },
+          );
+          gsap.fromTo(
+            ".growth-card",
+            { y: 30, opacity: 0, xPercent: -50 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.2,
+              xPercent: -50,
+              scrollTrigger: { trigger: "#growth-section", start: "top 80%" },
+            },
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

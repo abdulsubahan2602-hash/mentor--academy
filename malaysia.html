@@ -1,0 +1,3995 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Study in Malaysia Overview - Mentor Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link rel="icon" type="image/x-icon" href="./assets/mentor-logo.jpeg" />
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#d5a021",
+              "accent-yellow": "#d5a021",
+              "background-light": "#f0f4f8",
+              "background-dark": "#0b2447",
+              "navy-dark": "#0b2447",
+              "navy-light": "#19376d",
+            },
+            fontFamily: {
+              display: ["Outfit", "sans-serif"],
+              body: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* =========================================
+         1. CORE VARIABLES & RESET (Pen & Ink Theme)
+         ========================================= */
+      :root {
+        /* --- PEN LOGO COLOR THEME --- */
+
+        /* Deep Ink Blue (Primary Backgrounds) */
+        --header-blue: #041c32;
+
+        /* Metallic Gold (Accents/Nib) */
+        --header-orange: #d4af37;
+
+        /* Secondary Ink (Buttons/Hovers) */
+        --primary: #064663;
+
+        /* Light Blue/Grey Wash (Secondary Backgrounds) */
+        --secondary: #ecb365;
+
+        --dark: #041c32;
+        --text-body: #334155;
+        --light-bg: #f9fafb;
+        /* Clean Paper White */
+        --white: #ffffff;
+
+        --container: 1280px;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Outfit", sans-serif;
+      }
+
+      /* Scrollbar Hiding */
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* =========================================
+       2. HEADER STYLES
+       ========================================= */
+      .site-header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: transparent;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main-header {
+        background-color: var(--header-blue);
+        height: 80px;
+        position: relative;
+        display: flex;
+        order: 1;
+        z-index: 2;
+      }
+
+      .main-header-inner {
+        width: 100%;
+        margin: 0;
+        display: flex;
+        height: 100%;
+        padding: 0 24px 0 0;
+        justify-content: space-between;
+      }
+
+      /* Ticker */
+      .info-ticker {
+        background-color: var(--header-orange);
+        color: var(--dark);
+        font-size: 14px;
+        padding: 10px 0;
+        font-weight: 600;
+        overflow: hidden;
+        white-space: nowrap;
+        order: 2;
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .ticker-track {
+        display: flex;
+        gap: 50px;
+        width: max-content;
+        animation: tickerScroll 25s linear infinite;
+      }
+
+      .info-ticker:hover .ticker-track {
+        animation-play-state: paused;
+      }
+
+      .ticker-group {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ticker-item i {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .ticker-socials {
+        display: flex;
+        gap: 15px;
+        margin-left: 20px;
+        padding-left: 20px;
+        border-left: 1px solid rgba(0, 0, 0, 0.2);
+      }
+
+      .ticker-socials a {
+        color: var(--dark);
+        transition: 0.3s;
+      }
+
+      .ticker-socials a:hover {
+        opacity: 0.7;
+      }
+
+      @keyframes tickerScroll {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Logo Area */
+      .logo-wrapper {
+        background: white;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding-right: 60px;
+        padding-left: 24px;
+        position: relative;
+        z-index: 2;
+        clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+        width: 350px;
+      }
+
+      .logo {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        height: 65px;
+        width: auto;
+        display: block;
+        border-radius: 12px;
+        object-fit: contain;
+      }
+
+      .logo-text-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .logo-main {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        color: var(--header-blue);
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: 0.5px;
+      }
+
+      .logo-sub {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-top: 2px;
+      }
+
+      /* Nav */
+      .nav-wrapper {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 30px;
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 100%;
+        list-style: none;
+      }
+
+      .nav-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 0 18px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Dropdown */
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        min-width: 240px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border-top: 3px solid var(--header-orange);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .nav-item:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-item {
+        display: block;
+        padding: 12px 20px;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid #f1f5f9;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+
+      .dropdown-item:hover {
+        background-color: #fff8f3;
+        color: var(--header-orange);
+        padding-left: 25px;
+      }
+
+      .hamburger {
+        display: none;
+        color: white;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-left: 20px;
+      }
+
+      /* Mobile Menu */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: white;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transform: translateY(-100%);
+        transition: 0.5s ease-in-out;
+        overflow-y: auto;
+      }
+
+      .mobile-menu.active {
+        transform: translateY(0);
+      }
+
+      .m-link {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--dark);
+        cursor: pointer;
+        display: block;
+        text-decoration: none;
+      }
+
+      .close-menu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      /* Mobile Dropdown */
+      .m-dropdown-wrapper {
+        text-align: center;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .m-dropdown-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .m-dropdown-trigger i {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .m-dropdown-trigger.active i {
+        transform: rotate(180deg);
+        color: var(--header-orange);
+      }
+
+      .m-dropdown-list {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 15px;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 20px;
+        width: 100%;
+        border: 1px solid #eee;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .m-dropdown-list.show {
+        display: flex;
+      }
+
+      .m-sub-link {
+        font-size: 16px;
+        color: var(--text-body);
+        font-weight: 500;
+        transition: 0.3s;
+        text-decoration: none;
+        display: block;
+      }
+
+      .m-sub-link:hover,
+      .m-sub-link:active {
+        color: var(--header-orange);
+        transform: translateX(5px);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* =========================================
+       3. FOOTER STYLES
+       ========================================= */
+      .main-footer {
+        position: relative;
+        background-color: var(--header-blue);
+        color: #e3f2fd;
+        overflow: hidden;
+        margin-top: auto;
+      }
+
+      .footer-top-strip {
+        height: 6px;
+        background: var(--header-orange);
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 80px 24px 30px 24px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .footer-logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+
+      .footer-logo-img {
+        height: 60px;
+        width: auto;
+        border-radius: 12px;
+        display: block;
+      }
+
+      .footer-logo-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .footer-main-text {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-sub-text {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-top: 2px;
+      }
+
+      .footer-col p {
+        font-size: 15px;
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 25px;
+        color: white;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 15px;
+      }
+
+      .f-social-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: white;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .f-social-icon:hover {
+        background: var(--header-orange);
+        color: var(--dark);
+        transform: translateY(-3px);
+      }
+
+      .footer-heading {
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-heading::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--header-orange);
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+
+      .footer-links a {
+        color: #e3f2fd;
+        font-size: 15px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--header-orange);
+        padding-left: 5px;
+      }
+
+      .footer-links a::before {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 12px;
+        color: var(--header-orange);
+      }
+
+      .contact-list {
+        list-style: none;
+      }
+
+      .contact-list li {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+      }
+
+      .contact-list i {
+        color: var(--header-orange);
+        font-size: 18px;
+        margin-top: 4px;
+      }
+
+      .contact-list span {
+        font-size: 15px;
+        color: #e3f2fd;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 30px;
+        text-align: center;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* =========================================
+       4. ANIMATIONS & CONTENT STYLES
+       ========================================= */
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+
+      @keyframes scrollMY {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .marquee-container-my {
+        display: flex;
+        width: max-content;
+        animation: scrollMY 60s linear infinite;
+      }
+
+      .marquee-container-my:hover {
+        animation-play-state: paused;
+      }
+
+      .number-glow-my {
+        box-shadow: 0 0 15px rgba(213, 160, 33, 0.5);
+        animation: pulseGlowMY 2s infinite;
+      }
+
+      .uni-card {
+        width: 300px;
+      }
+
+      @media (max-width: 1023px) {
+        .uni-card {
+          width: 280px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .uni-card {
+          width: 240px;
+        }
+      }
+
+      @media (max-width: 479px) {
+        .uni-card {
+          width: 200px;
+        }
+      }
+
+      @keyframes pulseGlowMY {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(213, 160, 33, 0.4);
+        }
+
+        70% {
+          transform: scale(1.1);
+          box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+        }
+
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(213, 160, 33, 0);
+        }
+      }
+
+      .reveal-card {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-card.reveal {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .course-card-my {
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+        border-radius: 1rem;
+      }
+
+      .course-overlay-my {
+        position: absolute;
+        inset: 0;
+        background: rgba(11, 36, 71, 0.9);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 1.5rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 0;
+        transform: translateY(100%);
+        z-index: 20;
+      }
+
+      .course-card-my:hover .course-overlay-my,
+      .course-card-my.active .course-overlay-my {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .milestone-card-my {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .milestone-card-my:hover {
+        transform: translateY(-5px);
+      }
+
+      .road-line-path {
+        stroke-dasharray: 10;
+        stroke-dashoffset: 1000;
+        stroke: #d5a021;
+        stroke-width: 2;
+        transition: stroke-dashoffset 0.1s linear;
+      }
+
+      /* Modal Styles */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .modal-content {
+        background: white;
+        width: 90%;
+        max-width: 500px;
+        border-radius: 20px;
+        overflow: hidden;
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+        position: relative;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .dark .modal-content {
+        background: #1f2937;
+      }
+
+      .modal-overlay.active .modal-content {
+        transform: scale(1);
+      }
+
+      .modal-header {
+        background: var(--header-blue);
+        padding: 20px;
+        color: var(--header-orange);
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-close {
+        cursor: pointer;
+        font-size: 24px;
+        line-height: 1;
+        transition: transform 0.2s;
+      }
+
+      .modal-close:hover {
+        transform: rotate(90deg);
+      }
+
+      .modal-body {
+        padding: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #374151;
+      }
+
+      .dark .form-label {
+        color: #d1d5db;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        background: transparent;
+        outline: none;
+        transition: all 0.3s;
+        font-size: 15px;
+      }
+
+      .dark .form-input {
+        border-color: #374151;
+        color: white;
+      }
+
+      .form-input:focus {
+        border-color: var(--header-orange);
+        box-shadow: 0 0 0 4px rgba(213, 160, 33, 0.1);
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: var(--header-blue);
+        color: white;
+        padding: 14px;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        transition: all 0.3s;
+        margin-top: 10px;
+      }
+
+      .submit-btn:hover {
+        background: var(--header-orange);
+        color: var(--header-blue);
+        transform: translateY(-2px);
+      }
+
+      .success-message {
+        display: none;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .success-icon {
+        font-size: 50px;
+        color: #10b981;
+        margin-bottom: 10px;
+      }
+
+      /* =========================================
+       5. RESPONSIVE QUERIES
+       ========================================= */
+      @media (max-width: 992px) {
+        .logo-wrapper {
+          width: 250px;
+          padding-right: 40px;
+        }
+
+        .nav-link {
+          font-size: 13px;
+          padding: 0 10px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .main-header {
+          height: 60px;
+          background: var(--white);
+        }
+
+        .main-header-inner {
+          padding: 0 15px 0 0;
+        }
+
+        .logo-wrapper {
+          width: 100%;
+          clip-path: none;
+          background: transparent;
+          padding-right: 0;
+          padding-left: 15px;
+        }
+
+        .logo-img {
+          height: 45px;
+        }
+
+        .logo-main {
+          font-size: 20px;
+        }
+
+        .logo-sub {
+          font-size: 11px;
+        }
+
+        .nav-wrapper {
+          display: none;
+        }
+
+        .hamburger {
+          display: block;
+          color: var(--header-blue);
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .footer-col:nth-child(4) {
+          display: none;
+        }
+
+        .footer-col {
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .footer-logo-container {
+          justify-content: center;
+        }
+
+        .footer-heading::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .footer-socials {
+          justify-content: center;
+        }
+
+        .footer-links a {
+          justify-content: center;
+        }
+
+        .info-ticker {
+          display: block;
+          padding: 8px 0;
+        }
+      }
+
+      /* =========================================
+         6. ENHANCED RESPONSIVENESS
+         ========================================= */
+
+      /* Large Laptops & Desktops (1200px+) */
+      @media (min-width: 1200px) {
+        .container {
+          max-width: 1280px;
+        }
+
+        h1 {
+          font-size: 5rem;
+        }
+      }
+
+      /* Laptops (992px - 1199px) */
+      @media (min-width: 992px) and (max-width: 1199px) {
+        .container {
+          max-width: 960px;
+        }
+
+        .course-card-my img {
+          height: 180px;
+        }
+      }
+
+      /* Tablets (768px - 991px) */
+      @media (min-width: 768px) and (max-width: 991px) {
+        .container {
+          max-width: 720px;
+        }
+
+        h1 {
+          font-size: 3.5rem;
+        }
+
+        .logo-wrapper {
+          width: 220px;
+          padding-right: 20px;
+        }
+
+        .bg-cover video {
+          object-position: center;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* Mobile Landscape / Large Phones (480px - 767px) */
+      @media (min-width: 480px) and (max-width: 767px) {
+        .container {
+          max-width: 100%;
+          padding: 0 20px;
+        }
+
+        .ticker-item span {
+          display: none;
+          /* Hide ticker text, keep icons */
+        }
+
+        .ticker-item i {
+          margin-right: 0;
+          font-size: 16px;
+        }
+      }
+
+      /* Small Mobile (iPhone SE, etc) (< 480px) */
+      @media (max-width: 479px) {
+        h1 {
+          font-size: 2.5rem;
+          line-height: 1.2;
+        }
+
+        .ticker-track {
+          gap: 20px;
+        }
+
+        .main-header {
+          height: 60px;
+        }
+
+        .logo-img {
+          height: 40px;
+        }
+
+        .logo-main {
+          font-size: 18px;
+        }
+
+        .logo-sub {
+          font-size: 10px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .py-20 {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+
+        .py-24 {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+
+        .py-16 {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+
+        .py-32 {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111118] dark:text-white transition-colors duration-200"
+  >
+    <header class="site-header" id="mainHeader">
+      <div class="main-header">
+        <div class="main-header-inner">
+          <div class="logo-wrapper">
+            <a href="index.html" class="logo">
+              <img src="assets/mentor-logo.jpeg" alt="Logo" class="logo-img" />
+              <div class="logo-text-group">
+                <span class="logo-main">MENTOR</span>
+                <span class="logo-sub">ACADEMY</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="nav-wrapper">
+            <ul class="nav-menu">
+              <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="about.html" class="nav-link">About</a>
+              </li>
+              <li class="nav-item">
+                <a href="programs.html" class="nav-link">Programs</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link"
+                  >Destinations <i class="fa-solid fa-angle-down"></i
+                ></a>
+                <div class="dropdown-menu">
+                  <a href="malaysia.html" class="dropdown-item"
+                    >Study in Malaysia</a
+                  >
+                  <a href="singapore.html" class="dropdown-item"
+                    >Study in Singapore</a
+                  >
+                  <a href="UK.html" class="dropdown-item">Study in UK</a>
+                  <a href="europe.html" class="dropdown-item"
+                    >Study in Europe</a
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <button class="hamburger" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-ticker">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="close-menu" id="closeBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+      <a href="index.html" class="m-link">Home</a>
+      <a href="about.html" class="m-link">About</a>
+      <a href="programs.html" class="m-link">Programs</a>
+
+      <div class="m-dropdown-wrapper">
+        <div class="m-link m-dropdown-trigger" id="mDropdownTrigger">
+          Destinations <i class="fa-solid fa-angle-down"></i>
+        </div>
+        <div class="m-dropdown-list" id="mDropdownList">
+          <a href="malaysia.html" class="m-sub-link">Study in Malaysia</a>
+          <a href="singapore.html" class="m-sub-link">Study in Singapore</a>
+          <a href="UK.html" class="m-sub-link">Study in UK</a>
+          <a href="europe.html" class="m-sub-link">Study in Europe</a>
+        </div>
+      </div>
+    </div>
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden"
+    >
+      <div
+        class="pt-[80px] relative w-full h-[60vh] md:h-[80vh] overflow-hidden flex items-center group p-0 m-0"
+      >
+        <div
+          class="absolute inset-0 bg-black/40 z-10 flex items-center justify-center"
+        >
+          <h1
+            class="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-wider uppercase drop-shadow-lg text-center px-4 animate-[fadeIn_1s_ease-out]"
+          >
+            Study in Malaysia
+          </h1>
+        </div>
+        <div class="absolute inset-0 bg-no-repeat bg-cover bg-center">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            class="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src="./assets/malaysia.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-4 relative -mt-12 z-20 w-full max-w-5xl">
+        <div
+          class="rounded-2xl shadow-xl py-6 px-4 lg:px-12 flex flex-wrap justify-between items-center text-center gap-6"
+          style="
+            background-color: var(--header-blue);
+            border: 1px solid var(--header-orange);
+          "
+        >
+          <div class="flex-1 min-w-[120px]">
+            <h3 class="text-2xl md:text-3xl font-bold text-white">Top 1%</h3>
+            <p class="text-xs md:text-sm text-white/80 font-medium">
+              Global Ranking
+            </p>
+          </div>
+          <div class="hidden md:block w-px h-10 bg-white/20"></div>
+          <div class="flex-1 min-w-[120px]">
+            <h3 class="text-2xl md:text-3xl font-bold text-white">Lower</h3>
+            <p class="text-xs md:text-sm text-white/80 font-medium">
+              Cost of Living
+            </p>
+          </div>
+          <div class="hidden md:block w-px h-10 bg-white/20"></div>
+          <div class="flex-1 min-w-[120px]">
+            <h3 class="text-2xl md:text-3xl font-bold text-white">3+0</h3>
+            <p class="text-xs md:text-sm text-white/80 font-medium">
+              Twinning Progs
+            </p>
+          </div>
+          <div class="hidden md:block w-px h-10 bg-white/20"></div>
+          <div class="flex-1 min-w-[120px]">
+            <h3 class="text-2xl md:text-3xl font-bold text-white">98%</h3>
+            <p class="text-xs md:text-sm text-white/80 font-medium">
+              Visa Success
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 shadow-sm overflow-x-auto hide-scrollbar mt-12"
+      >
+        <div class="container mx-auto px-4">
+          <div
+            class="flex whitespace-nowrap justify-start lg:justify-center gap-8 text-sm font-medium text-gray-600 dark:text-gray-400"
+          >
+            <a
+              href="#why-my"
+              class="py-4 border-b-2 border-primary text-black dark:text-primary font-bold"
+              >Why Malaysia</a
+            >
+            <a
+              href="#courses"
+              class="py-4 border-b-2 border-transparent hover:text-primary transition-colors"
+              >Courses</a
+            >
+            <a
+              href="#roadmap"
+              class="py-4 border-b-2 border-transparent hover:text-primary transition-colors"
+              >Roadmap</a
+            >
+            <a
+              href="#universities"
+              class="py-4 border-b-2 border-transparent hover:text-primary transition-colors"
+              >Universities</a
+            >
+            <a
+              href="#twinning"
+              class="py-4 border-b-2 border-transparent hover:text-primary transition-colors"
+              >Pathways</a
+            >
+            <a
+              href="#cost"
+              class="py-4 border-b-2 border-transparent hover:text-primary transition-colors"
+              >Cost</a
+            >
+            <a
+              href="#scholarships"
+              class="py-4 border-b-2 border-transparent hover:text-primary transition-colors"
+              >Scholarships</a
+            >
+            <a
+              href="#requirements"
+              class="py-4 border-b-2 border-transparent hover:text-primary transition-colors"
+              >Checklist</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="py-16 lg:py-24 bg-gradient-to-b from-white to-gray-50 dark:from-background-dark dark:to-gray-900"
+        id="why-my"
+      >
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-16 lg:mb-20">
+            <h2
+              class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white inline-block relative"
+            >
+              Why Study in <span class="relative">Malaysia</span>
+            </h2>
+          </div>
+
+          <div
+            class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center px-4 lg:px-12"
+          >
+            <div class="lg:order-1 text-left">
+              <p
+                class="text-gray-600 dark:text-gray-300 leading-relaxed mb-8 text-lg"
+              >
+                Malaysia is a top-tier destination for international education,
+                offering
+                <span class="font-bold text-gray-900 dark:text-white"
+                  >globally recognized degrees</span
+                >
+                in a multicultural setting. It's the perfect bridge for students
+                seeking Western qualifications while enjoying the vibrant heart
+                of Asia.
+              </p>
+              <div class="grid sm:grid-cols-2 gap-x-8 gap-y-10">
+                <div class="flex items-start gap-4 reveal-card group/feat">
+                  <div
+                    class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform"
+                  >
+                    <span class="material-symbols-outlined">payments</span>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-bold text-gray-900 dark:text-white group-hover/feat:text-primary transition-colors"
+                    >
+                      Affordability
+                    </h4>
+                    <p class="text-sm text-gray-500 mt-1">
+                      High quality, low cost.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="flex items-start gap-4 reveal-card group/feat"
+                  style="transition-delay: 100ms"
+                >
+                  <div
+                    class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform"
+                  >
+                    <span class="material-symbols-outlined">language</span>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-bold text-gray-900 dark:text-white group-hover/feat:text-primary transition-colors"
+                    >
+                      English Medium
+                    </h4>
+                    <p class="text-sm text-gray-500 mt-1">
+                      English used widely.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="flex items-start gap-4 reveal-card group/feat"
+                  style="transition-delay: 150ms"
+                >
+                  <div
+                    class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform"
+                  >
+                    <span class="material-symbols-outlined">public</span>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-bold text-gray-900 dark:text-white group-hover/feat:text-primary transition-colors"
+                    >
+                      Global Degrees
+                    </h4>
+                    <p class="text-sm text-gray-500 mt-1">
+                      Twinning with UK/AU/US.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="flex items-start gap-4 reveal-card group/feat"
+                  style="transition-delay: 200ms"
+                >
+                  <div
+                    class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform"
+                  >
+                    <span class="material-symbols-outlined">diversity_3</span>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-bold text-gray-900 dark:text-white group-hover/feat:text-primary transition-colors"
+                    >
+                      Harmony
+                    </h4>
+                    <p class="text-sm text-gray-500 mt-1">
+                      Diverse & welcoming culture.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative reveal-card lg:order-2">
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-black/10 rounded-2xl transform rotate-2 scale-105 z-0"
+              ></div>
+              <img
+                src="https://www.asiakingtravel.com/cuploads/files/Malaysia/Malay%20Tower/Pink%20mosque%20-%20Soocar.jpg"
+                alt="Malaysia Modern Architecture"
+                class="relative z-10 rounded-2xl shadow-2xl w-full h-[350px] lg:h-[500px] object-cover transition-transform duration-500 hover:scale-[1.02]"
+              />
+              <div
+                class="absolute bottom-10 -left-6 lg:-left-10 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-lg z-20 hidden md:block border border-gray-100 dark:border-gray-700"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary"
+                  >
+                    <span class="material-symbols-outlined">verified</span>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">Global Hub</p>
+                    <p class="font-bold text-gray-900 dark:text-white">
+                      World-Class Ed
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-white dark:bg-background-dark" id="courses">
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-4xl mx-auto mb-12 lg:mb-16">
+          <h2
+            class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4 lg:mb-6"
+          >
+            High-Demand Course Tracks
+          </h2>
+          <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+            Malaysia leads in several key sectors, offering specialized programs
+            that are highly sought after in the global job market.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1470&auto=format&fit=crop"
+              alt="Engineering"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Engineering & Tech
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Engineering & Tech</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                Includes Civil, Mechanical, and Electronic Engineering. Malaysia
+                is a global hub for semiconductor manufacturing.
+              </p>
+            </div>
+          </div>
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+            style="transition-delay: 100ms"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1480&auto=format&fit=crop"
+              alt="Health"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Medicine & Health
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Medicine & Health</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                Top-tier medical schools recognized by WHO. Features Nursing,
+                Pharmacy, and Biomedical Science.
+              </p>
+            </div>
+          </div>
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+            style="transition-delay: 200ms"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1470&auto=format&fit=crop"
+              alt="Business"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Business & Management
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Business & Management</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                Strategic focus on Fintech, Digital Marketing, and Islamic
+                Finance.
+              </p>
+            </div>
+          </div>
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+            style="transition-delay: 300ms"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1470&auto=format&fit=crop"
+              alt="Hospitality"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Tourism & Hospitality
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Tourism & Hospitality</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                World-class training in hotel management and culinary arts.
+              </p>
+            </div>
+          </div>
+
+          <!-- NEW: Computer Science & IT -->
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+            style="transition-delay: 400ms"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1470&auto=format&fit=crop"
+              alt="Computer Science"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Computer Science & IT
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Computer Science & IT</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                Specializations in AI, Cybersecurity, and Data Science. Malaysia
+                is a growing tech hub.
+              </p>
+            </div>
+          </div>
+
+          <!-- NEW: Architecture & Built Environment -->
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+            style="transition-delay: 500ms"
+          >
+            <img
+              src="https://plus.unsplash.com/premium_photo-1681550097108-187abe10d445?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Architecture"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Architecture & Design
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Architecture & Design</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                Innovative programs in urban planning and sustainable design,
+                inspired by Malaysia's skyline.
+              </p>
+            </div>
+          </div>
+
+          <!-- NEW: Creative Arts & Design -->
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+            style="transition-delay: 600ms"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1470&auto=format&fit=crop"
+              alt="Creative Arts"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Digital Arts & Media
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Digital Arts & Media</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                Leading the way in Animation, VFX, and Game Design with top-tier
+                creative studios.
+              </p>
+            </div>
+          </div>
+
+          <!-- NEW: Law & Legal Studies -->
+          <div
+            class="group relative overflow-hidden rounded-2xl shadow-lg reveal-card course-card-my"
+            style="transition-delay: 700ms"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1470&auto=format&fit=crop"
+              alt="Law"
+              class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+            <div
+              class="bg-white dark:bg-gray-800 p-4 text-center border-t border-gray-100 dark:border-gray-700 relative z-10"
+            >
+              <h3 class="font-bold text-black dark:text-white text-lg">
+                Law & Legal Studies
+              </h3>
+            </div>
+            <div class="course-overlay-my text-white">
+              <h4 class="text-primary font-bold mb-2">Law & Legal Studies</h4>
+              <p class="text-xs leading-relaxed text-gray-300">
+                Recognized worldwide, offering pathways to practice in various
+                jurisdictions including the UK.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-24 bg-gray-50 dark:bg-gray-800 overflow-hidden" id="roadmap">
+      <div class="container mx-auto px-4 text-center">
+        <h2
+          class="text-3xl lg:text-4xl font-extrabold text-[#1f2937] dark:text-white mb-4"
+        >
+          The Wau Way (Roadmap)
+        </h2>
+        <div class="roadmap-path-container max-w-4xl mx-auto mt-16 relative">
+          <div
+            class="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2"
+          >
+            <svg width="2" height="100%">
+              <line
+                x1="1"
+                y1="0"
+                x2="1"
+                y2="100%"
+                class="road-line-path"
+                fill="none"
+              />
+            </svg>
+            <div
+              id="kite"
+              class="absolute left-1/2 -translate-x-1/2 text-xl"
+              style="top: 0; opacity: 0"
+            >
+              🪁
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col md:flex-row items-center justify-between mb-12 relative z-10"
+          >
+            <div
+              class="md:w-[45%] reveal-card milestone-card-my bg-white dark:bg-gray-700 p-5 lg:p-6 rounded-3xl shadow-lg border-b-4 border-primary"
+            >
+              <div class="flex items-center gap-4 mb-3">
+                <span
+                  class="material-symbols-outlined p-2.5 bg-black text-primary rounded-xl text-xl"
+                  >radar</span
+                >
+                <h3
+                  class="text-lg lg:text-xl font-bold text-gray-900 dark:text-white"
+                >
+                  Profile Evaluation
+                </h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">
+                We analyze your goals to find the best-fit Malaysian university.
+              </p>
+            </div>
+            <div
+              class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-black text-lg font-black number-glow-my my-5 md:my-0 z-20 border-4 border-white dark:border-gray-800"
+            >
+              1
+            </div>
+            <div class="md:w-[45%] hidden md:block">
+              <span
+                class="text-black/20 dark:text-white/10 font-black text-5xl select-none uppercase"
+                >Profile</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col md:flex-row-reverse items-center justify-between mb-12 relative z-10"
+          >
+            <div
+              class="md:w-[45%] reveal-card milestone-card-my bg-white dark:bg-gray-700 p-5 lg:p-6 rounded-3xl shadow-lg border-b-4 border-primary"
+            >
+              <div class="flex items-center gap-4 mb-3">
+                <span
+                  class="material-symbols-outlined p-2.5 bg-yellow-100 text-black rounded-xl text-xl"
+                  >mail</span
+                >
+                <h3
+                  class="text-lg lg:text-xl font-bold text-gray-900 dark:text-white"
+                >
+                  Admission & Offer
+                </h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">
+                Secure your offer letter and reserve your seat in the desired
+                program.
+              </p>
+            </div>
+            <div
+              class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-black text-lg font-black number-glow-my my-5 md:my-0 z-20 border-4 border-white dark:border-gray-800"
+            >
+              2
+            </div>
+            <div class="md:w-[45%] hidden md:block text-right">
+              <span
+                class="text-black/20 dark:text-white/10 font-black text-5xl select-none uppercase"
+                >Offer</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col md:flex-row items-center justify-between mb-12 relative z-10"
+          >
+            <div
+              class="md:w-[45%] reveal-card milestone-card-my bg-white dark:bg-gray-700 p-5 lg:p-6 rounded-3xl shadow-lg border-b-4 border-primary"
+            >
+              <div class="flex items-center gap-4 mb-3">
+                <span
+                  class="material-symbols-outlined p-2.5 bg-black text-primary rounded-xl text-xl"
+                  >description</span
+                >
+                <h3
+                  class="text-lg lg:text-xl font-bold text-gray-900 dark:text-white"
+                >
+                  VAL Process (EMGS)
+                </h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">
+                We handle your EMGS registration and Visa Approval Letter filing
+                with precision.
+              </p>
+            </div>
+            <div
+              class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-black text-lg font-black number-glow-my my-5 md:my-0 z-20 border-4 border-white dark:border-gray-800"
+            >
+              3
+            </div>
+            <div class="md:w-[45%] hidden md:block">
+              <span
+                class="text-black/20 dark:text-white/10 font-black text-5xl select-none uppercase"
+                >Visa</span
+              >
+            </div>
+          </div>
+
+          <div class="flex flex-col relative z-10 items-center justify-center">
+            <div
+              class="max-w-xl reveal-card milestone-card-my bg-white dark:bg-gray-700 p-5 lg:p-6 rounded-3xl shadow-lg border-b-4 border-primary text-center"
+            >
+              <div class="flex items-center justify-center gap-4 mb-3">
+                <span
+                  class="material-symbols-outlined p-2.5 bg-black text-primary rounded-xl text-xl"
+                  >flight_takeoff</span
+                >
+                <h3
+                  class="text-lg lg:text-xl font-bold text-gray-900 dark:text-white"
+                >
+                  Departure & Arrival
+                </h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">
+                Pre-departure briefing, airport pickup, and smooth campus
+                orientation.
+              </p>
+            </div>
+            <div
+              class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary text-lg font-black number-glow-my mt-4 border-4 border-white dark:border-gray-800"
+            >
+              4
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="py-16 bg-gray-50 dark:bg-gray-800 overflow-hidden"
+      id="universities"
+    >
+      <div class="container mx-auto px-4 mb-8 lg:mb-10 text-center">
+        <h2
+          class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white"
+        >
+          Top Malaysian Universities
+        </h2>
+      </div>
+      <div class="relative w-full overflow-hidden mt-6">
+        <div class="marquee-container-my">
+          <div class="flex gap-10 shrink-0 pr-8">
+            <!-- Existing Univs -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Malaya
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#1</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 12k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Malaya')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://www.expatgo.com/wp-content/uploads/2025/08/Background-image-Monash-University-Malaysia.jpg"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Monash Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#2</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Jul</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 35k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Monash Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Swinburne Sarawak
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#285</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Aug</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 32k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Swinburne University Sarawak')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: Univ Nottingham -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1707412188950-00a0127a12ae?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8dW5pdmVyc2l0eSUyMG9mJTIwbm90dGluZ2hhbXxlbnwwfHwwfHx8MA%3D%3D"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Nottingham Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#100</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 45k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('University of Nottingham Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: Heriot-Watt -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvkw9JGy0iFMIIC6OHyj_ooqayyrvdCCBp6A&s"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Heriot-Watt Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#235</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Jan/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 40k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Heriot-Watt Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: Newcastle -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&q=80&w=600"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Newcastle Medicine
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#110</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 95k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Newcastle University Medicine')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UKM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Kebangsaan Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#159</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 10k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Kebangsaan Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UPM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Putra Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#184</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 8k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Putra Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UTM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfSJI7pgJS1XZaeE4Gevrl3fIJpt10bXE_Zw&s"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Teknologi Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#254</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 12k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Teknologi Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: USM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&q=80&w=600"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Sains Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#207</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 10k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Sains Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UiTM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Teknologi MARA
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#651-700</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 5k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Teknologi MARA')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-10 shrink-0 pr-8" aria-hidden="true">
+            <!-- Existing Univs -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Malaya
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#1</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 12k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Malaya')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://www.expatgo.com/wp-content/uploads/2025/08/Background-image-Monash-University-Malaysia.jpg"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Monash Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#2</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Jul</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 35k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Monash Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Swinburne Sarawak
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#285</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Aug</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 32k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Swinburne University Sarawak')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: Univ Nottingham -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/University_of_Nottingham_Malaysia_Campus.jpg/640px-University_of_Nottingham_Malaysia_Campus.jpg"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Nottingham Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#100</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 45k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('University of Nottingham Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: Heriot-Watt -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1592280771190-3e2e4d50c20f?auto=format&fit=crop&q=80&w=600"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Heriot-Watt Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#235</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Jan/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 40k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Heriot-Watt Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: Newcastle -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&q=80&w=600"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Newcastle Medicine
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#110</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 95k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Newcastle University Medicine')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UKM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Kebangsaan Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#159</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 10k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Kebangsaan Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UPM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Putra Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#184</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 8k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Putra Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UTM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1592280771190-3e2e4d50c20f?auto=format&fit=crop&q=80&w=600"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Teknologi Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#254</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 12k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Teknologi Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: USM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&q=80&w=600"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Sains Malaysia
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#207</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 10k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Sains Malaysia')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+
+            <!-- NEW: UiTM -->
+            <div
+              class="uni-card shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-300"
+            >
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4"
+                >
+                  <h3
+                    class="text-white font-bold text-lg uppercase tracking-wider"
+                  >
+                    Universiti Teknologi MARA
+                  </h3>
+                </div>
+              </div>
+              <div
+                class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700"
+              >
+                <div>
+                  <p class="text-gray-500">Rank</p>
+                  <p class="font-bold dark:text-white">#651-700</p>
+                </div>
+                <div class="border-x">
+                  <p class="text-gray-500">Intake</p>
+                  <p class="font-bold dark:text-white">Feb/Sep</p>
+                </div>
+                <div>
+                  <p class="text-gray-500">Fees</p>
+                  <p class="font-bold dark:text-white">RM 5k+</p>
+                </div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button
+                  onclick="openModal('Universiti Teknologi MARA')"
+                  class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-all"
+                >
+                  Apply Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="py-8 bg-gray-50 dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700"
+    >
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-5xl mx-auto">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6"
+          >
+            Study in Malaysia for Indian Students After 12th
+          </h2>
+          <p
+            class="text-gray-600 dark:text-gray-300 leading-relaxed text-left md:text-justify mb-4"
+          >
+            Malaysia offers a highly flexible and affordable pathway for Indian
+            students seeking international quality education after class 12.
+            Many Malaysian universities, both public and private, follow a
+            semester-based credit system that allows students to graduate with
+            high-quality degrees in just 3 years. This efficiency is
+            particularly attractive for students who wish to enter the global
+            workforce one year earlier than many 4-year programs elsewhere.
+          </p>
+          <p
+            class="text-gray-600 dark:text-gray-300 leading-relaxed text-left md:text-justify"
+          >
+            Parents often favor Malaysia for its safe, culturally harmonious
+            environment and proximity to India. Living expenses and tuition fees
+            are significantly lower than in many Western countries, yet the
+            academic standards are strictly monitored by the Malaysian
+            Qualifications Agency (MQA). Additionally, the presence of various
+            international branch campuses and twinning arrangements means
+            students can receive a Western education while staying closer to
+            home.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="py-20 bg-gradient-to-br from-background-dark to-gray-900 text-white font-display border-y border-primary/20"
+      id="twinning"
+    >
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold">
+            Twinning & Transfer Programs (3+0, 2+1)
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto text-left">
+          <div>
+            <h3
+              class="text-2xl font-bold mb-4 border-b-2 border-primary/40 pb-2 inline-block"
+            >
+              What are Twinning Programs?
+            </h3>
+            <p class="text-white/90 mb-6 leading-relaxed">
+              Malaysia pioneered the twinning model, allowing students to:
+            </p>
+            <ul class="space-y-3 text-white/90">
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary"
+                  >check_circle</span
+                ><span
+                  >3+0: Complete a full UK/AU degree entirely in Malaysia</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary"
+                  >check_circle</span
+                ><span
+                  >2+1/1+2: Spend 1-2 years in Malaysia and transfer
+                  overseas</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary"
+                  >check_circle</span
+                ><span
+                  >Receive the exact same degree as the original
+                  university</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3
+              class="text-xl md:text-2xl font-bold mb-4 border-b-2 border-primary/40 pb-2 inline-block"
+            >
+              Why Choose Malaysia Pathways?
+            </h3>
+            <p class="text-white/90 mb-6 leading-relaxed">
+              A smarter way to get a global degree at 40-60% lower cost:
+            </p>
+            <ul class="space-y-3 text-white/90">
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary"
+                  >verified</span
+                ><span
+                  >Degrees from top UK, Australia, and USA universities</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary"
+                  >verified</span
+                ><span>Save significantly on living and tuition expenses</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary"
+                  >verified</span
+                ><span>Hassle-free transfer to the host country later</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary"
+                  >verified</span
+                ><span>Dual-certification in many collaborative programs</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-white dark:bg-background-dark" id="cost">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4"
+          >
+            Investment in Malaysia
+          </h2>
+          <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            Estimated annual investment for international students in Malaysia.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div
+            class="reveal-card bg-white dark:bg-gray-700 rounded-xl shadow-lg overflow-hidden border-t-4 border-primary"
+          >
+            <div class="h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=1170&auto=format&fit=crop"
+                alt="Tuition Fees"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+              />
+            </div>
+            <div class="p-8">
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined">payments</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+                  Tuition Fees (Avg)
+                </h3>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex justify-between border-b pb-2">
+                  <span class="text-gray-600 dark:text-gray-300">Undergrad</span
+                  ><span class="font-bold dark:text-white">RM 15k - 45k</span>
+                </li>
+                <li class="flex justify-between pb-2">
+                  <span class="text-gray-600 dark:text-gray-300">Masters</span
+                  ><span class="font-bold dark:text-white">RM 20k - 55k</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="reveal-card bg-white dark:bg-gray-700 rounded-xl shadow-lg overflow-hidden border-t-4 border-primary"
+            style="transition-delay: 200ms"
+          >
+            <div class="h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&auto=format&fit=crop"
+                alt="Living Costs"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+              />
+            </div>
+            <div class="p-8">
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+                  Living Costs (Mo)
+                </h3>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex justify-between border-b pb-2">
+                  <span class="text-gray-600 dark:text-gray-300">Total Avg</span
+                  ><span class="font-bold dark:text-white">RM 1.5k - 2.5k</span>
+                </li>
+                <li class="flex justify-between pb-2">
+                  <span class="text-gray-600 dark:text-gray-300">Insurance</span
+                  ><span class="font-bold dark:text-white">RM 500 / Yr</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="reveal-card bg-white dark:bg-gray-700 rounded-xl shadow-lg overflow-hidden border-t-4 border-primary"
+            style="transition-delay: 400ms"
+          >
+            <div class="h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1174&auto=format&fit=crop"
+                alt="Other Expenses"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+              />
+            </div>
+            <div class="p-8">
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined">flight</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+                  Other Expenses
+                </h3>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex justify-between border-b pb-2">
+                  <span class="text-gray-600 dark:text-gray-300">Flights</span
+                  ><span class="font-bold dark:text-white">RM 1.5k - 3k</span>
+                </li>
+                <li class="flex justify-between pb-2">
+                  <span class="text-gray-600 dark:text-gray-300"
+                    >Visa Renewal</span
+                  ><span class="font-bold dark:text-white">RM 150 / Yr</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-gray-50 dark:bg-gray-800" id="scholarships">
+      <div class="container mx-auto px-4">
+        <div
+          class="bg-gradient-to-r from-background-dark to-gray-900 rounded-2xl shadow-xl overflow-hidden text-white relative border border-primary/20"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop"
+            alt="Scholarship Background"
+            class="absolute inset-0 w-full h-full object-cover opacity-20"
+          />
+          <div
+            class="grid md:grid-cols-2 gap-8 p-8 lg:p-12 items-center relative z-10"
+          >
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold mb-4 text-primary">
+                Malaysian Scholarships
+              </h2>
+              <p class="text-gray-300 mb-6 leading-relaxed">
+                The Malaysian International Scholarship (MIS) and institutional
+                bursaries help reduce tuition by up to 50%.
+              </p>
+              <button
+                onclick="openEligibilityModal()"
+                class="bg-primary text-black font-bold py-3 px-8 rounded-lg hover:bg-white transition-all"
+              >
+                Check Eligibility
+              </button>
+            </div>
+            <div
+              class="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10"
+            >
+              <h3 class="font-bold text-lg mb-4 border-b border-white/10 pb-2">
+                Funding Mix
+              </h3>
+              <ul class="space-y-3 text-sm">
+                <li class="flex justify-between">
+                  <span>MIS Govt Award</span
+                  ><span class="font-bold text-primary">Full Cover</span>
+                </li>
+                <li class="flex justify-between">
+                  <span>Taylor's Merit</span
+                  ><span class="font-bold text-primary">Up to 40%</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-white dark:bg-background-dark" id="requirements">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2
+            class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white"
+          >
+            Document Checklist
+          </h2>
+          <p class="text-gray-600 dark:text-gray-400 mt-2">
+            Essential for Admission & VAL filing.
+          </p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div class="reveal-card">
+            <h3
+              class="flex items-center gap-3 text-xl font-bold text-gray-900 dark:text-white mb-6"
+            >
+              <span
+                class="w-10 h-10 bg-black text-primary rounded-full flex items-center justify-center text-sm font-bold"
+                >1</span
+              >
+              Admission
+            </h3>
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm border p-6"
+            >
+              <ul class="space-y-4">
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Passport Bio Page
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Academic transcripts
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Proof of English (If req)
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="reveal-card" style="transition-delay: 200ms">
+            <h3
+              class="flex items-center gap-3 text-xl font-bold text-gray-900 dark:text-white mb-6"
+            >
+              <span
+                class="w-10 h-10 bg-black text-primary rounded-full flex items-center justify-center text-sm font-bold"
+                >2</span
+              >
+              Visa Approval Letter (VAL)
+            </h3>
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm border p-6"
+            >
+              <ul class="space-y-4">
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Single Entry Visa (SEV)
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >EMGS Health Declaration
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Blue Background Photos
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="reveal-card" style="transition-delay: 400ms">
+            <h3
+              class="flex items-center gap-3 text-xl font-bold text-gray-900 dark:text-white mb-6"
+            >
+              <span
+                class="w-10 h-10 bg-black text-primary rounded-full flex items-center justify-center text-sm font-bold"
+                >3</span
+              >
+              Post-Arrival
+            </h3>
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm border p-6"
+            >
+              <ul class="space-y-4">
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Medical Screening
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Student Pass Endorsement
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >check_circle</span
+                  >Bank Account Opening
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-gray-50 dark:bg-gray-800" id="faq">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2"
+          >
+            Frequently Asked Questions
+          </h2>
+          <p class="text-gray-600 dark:text-gray-400">
+            Find your answers below.
+          </p>
+        </div>
+
+        <div
+          class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start max-w-6xl mx-auto"
+        >
+          <div class="space-y-4" id="faqList">
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-600"
+            >
+              <button
+                class="faq-btn w-full flex justify-between items-center p-5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-600/50"
+              >
+                <span class="font-bold text-gray-900 dark:text-white"
+                  >Why should I choose Malaysia for higher education?</span
+                >
+                <div
+                  class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 transition-transform duration-300"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+              </button>
+              <div
+                class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out"
+              >
+                <div
+                  class="p-5 pt-0 text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-gray-600 mt-2"
+                >
+                  Malaysia offers affordable education, globally recognized
+                  degrees, modern universities, and a multicultural environment.
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-600"
+            >
+              <button
+                class="faq-btn w-full flex justify-between items-center p-5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-600/50"
+              >
+                <span class="font-bold text-gray-900 dark:text-white"
+                  >What are the eligibility requirements to study in
+                  Malaysia?</span
+                >
+                <div
+                  class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 transition-transform duration-300"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+              </button>
+              <div
+                class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out"
+              >
+                <div
+                  class="p-5 pt-0 text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-gray-600 mt-2"
+                >
+                  Students need academic transcripts, English proficiency (IELTS
+                  or equivalent), a valid passport, and an offer letter from a
+                  Malaysian institution.
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-600"
+            >
+              <button
+                class="faq-btn w-full flex justify-between items-center p-5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-600/50"
+              >
+                <span class="font-bold text-gray-900 dark:text-white"
+                  >Is IELTS mandatory to study in Malaysia?</span
+                >
+                <div
+                  class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 transition-transform duration-300"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+              </button>
+              <div
+                class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out"
+              >
+                <div
+                  class="p-5 pt-0 text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-gray-600 mt-2"
+                >
+                  IELTS is required by most universities, but some institutions
+                  offer IELTS waivers or accept alternative English tests.
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-600"
+            >
+              <button
+                class="faq-btn w-full flex justify-between items-center p-5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-600/50"
+              >
+                <span class="font-bold text-gray-900 dark:text-white"
+                  >What is the cost of studying in Malaysia?</span
+                >
+                <div
+                  class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 transition-transform duration-300"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+              </button>
+              <div
+                class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out"
+              >
+                <div
+                  class="p-5 pt-0 text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-gray-600 mt-2"
+                >
+                  Tuition fees and living costs in Malaysia are comparatively
+                  affordable compared to many other study destinations.
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-600"
+            >
+              <button
+                class="faq-btn w-full flex justify-between items-center p-5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-600/50"
+              >
+                <span class="font-bold text-gray-900 dark:text-white"
+                  >Can international students work while studying in
+                  Malaysia?</span
+                >
+                <div
+                  class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 transition-transform duration-300"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+              </button>
+              <div
+                class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out"
+              >
+                <div
+                  class="p-5 pt-0 text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-gray-600 mt-2"
+                >
+                  Yes, international students can work part-time up to 20 hours
+                  per week during semester breaks, subject to regulations.
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-600"
+            >
+              <button
+                class="faq-btn w-full flex justify-between items-center p-5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-600/50"
+              >
+                <span class="font-bold text-gray-900 dark:text-white"
+                  >Are scholarships available for international students in
+                  Malaysia?</span
+                >
+                <div
+                  class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 transition-transform duration-300"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+              </button>
+              <div
+                class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out"
+              >
+                <div
+                  class="p-5 pt-0 text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-gray-600 mt-2"
+                >
+                  Yes, Malaysian universities and the government offer
+                  scholarships and financial aid for eligible international
+                  students.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center text-center pt-8 lg:pt-0">
+            <img
+              src="https://img.freepik.com/free-vector/flat-design-customer-support-concept-illustration_23-2148889374.jpg?w=740&t=st=1709400000~exp=1709400600~hmac=abcdef"
+              alt="FAQ Illustration"
+              class="w-64 h-auto mb-8 mix-blend-multiply dark:mix-blend-normal rounded-full"
+              style="max-width: 280px"
+            />
+
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              Any Question?
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-xs">
+              You can ask anything you want to know about Overseas Education.
+            </p>
+
+            <form class="w-full max-w-sm text-left">
+              <label
+                class="block text-sm font-bold text-gray-900 dark:text-white mb-2"
+                >Let me know.</label
+              >
+              <div class="relative">
+                <input
+                  id="faqInput"
+                  type="text"
+                  placeholder="Enter Here"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm"
+                />
+              </div>
+              <div class="mt-6 text-center">
+                <button
+                  id="faqSubmitBtn"
+                  type="button"
+                  class="bg-primary hover:bg-yellow-600 text-black font-bold py-3 px-10 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1"
+                >
+                  Sent
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="main-footer" id="contact">
+      <div class="footer-top-strip"></div>
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#" class="footer-logo-container">
+              <img
+                src="assets/mentor-logo.jpeg"
+                alt="Logo"
+                class="footer-logo-img"
+              />
+              <div class="footer-logo-text">
+                <span class="footer-main-text">MENTOR</span>
+                <span class="footer-sub-text">ACADEMY</span>
+              </div>
+            </a>
+            <p>
+              Empowering students to achieve their global education dreams. With
+              over 12 years of experience, we connect you to the best
+              universities worldwide.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-pinterest"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="programs.html">Programs</a></li>
+              <li><a href="blogs.html">Blog</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Destinations</h4>
+            <ul class="footer-links">
+              <li><a href="malaysia.html">Study in Malaysia</a></li>
+              <li><a href="singapore.html">Study in Singapore</a></li>
+              <li><a href="UK.html">Study in UK</a></li>
+              <li><a href="europe.html">Study in Europe</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Get in Touch</h4>
+            <ul class="contact-list">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Madhapur, 100 ft road, Hyderabad, Telangana, 500081</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 98765 43210</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@mentoracademy.edu</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          &copy; 2026 Mentor Academy Consultancy Services. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+    <div id="applyModal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span id="modalTitle">University Application</span>
+          <span class="modal-close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="applicationForm" onsubmit="handleFormSubmit(event)">
+            <input type="hidden" id="selectedUniversity" name="university" />
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-input"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                class="form-input"
+                placeholder="Phone (e.g., +91 9876543210)"
+                pattern="[\+]?[0-9]{10,13}"
+                title="Enter a valid phone number (10-13 digits, + allowed)"
+                maxlength="13"
+                minlength="10"
+                required
+                oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Selected University</label>
+              <input
+                type="text"
+                id="displayUniversity"
+                class="form-input bg-gray-50 dark:bg-gray-800/50"
+                readonly
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Interested Course</label>
+              <select class="form-input">
+                <option value="">Select a track</option>
+                <option value="engineering">Engineering & Tech</option>
+                <option value="medicine">Medicine & Health</option>
+                <option value="business">Business & Management</option>
+                <option value="tourism">Tourism & Hospitality</option>
+              </select>
+            </div>
+            <button type="submit" class="submit-btn">Apply Now</button>
+          </form>
+          <div id="successContent" class="success-message">
+            <div class="success-icon">✓</div>
+            <h3 class="text-xl font-bold mb-2 dark:text-white">
+              Application Received!
+            </h3>
+            <p class="text-gray-600 dark:text-gray-400">
+              Our counselors will contact you shortly.
+            </p>
+            <button onclick="closeModal()" class="submit-btn mt-6">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="eligibilityModal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="text-xl">Eligibility Criteria</span>
+          <span class="modal-close" onclick="closeEligibilityModal()"
+            >&times;</span
+          >
+        </div>
+        <div class="modal-body text-gray-800 dark:text-gray-200">
+          <ul class="list-disc pl-5 space-y-2">
+            <li>
+              <strong>Academic Performance:</strong> Minimum 70% in 12th
+              Grade/Pre-U.
+            </li>
+            <li>
+              <strong>English Requirement:</strong> IELTS 5.5 - 6.0 (Waivers
+              available for some unis).
+            </li>
+            <li>
+              <strong>Interview:</strong> Successful pass in scholarship
+              interview.
+            </li>
+            <li>
+              <strong>Extracurriculars:</strong> Active participation in
+              co-curricular activities.
+            </li>
+          </ul>
+          <button onclick="closeEligibilityModal()" class="submit-btn mt-6">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 1. Mobile Menu Logic
+      const menuBtn = document.getElementById("menuBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (menuBtn && closeBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.classList.add("active");
+        });
+        closeBtn.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+        });
+      }
+
+      // 2. Mobile Dropdown Toggle
+      const mDropdownTrigger = document.getElementById("mDropdownTrigger");
+      const mDropdownList = document.getElementById("mDropdownList");
+
+      if (mDropdownTrigger && mDropdownList) {
+        mDropdownTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          mDropdownList.classList.toggle("show");
+          mDropdownTrigger.classList.toggle("active");
+        });
+      }
+
+      // 3. Existing Animations Script
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("reveal");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".reveal-card")
+        .forEach((card) => observer.observe(card));
+
+      window.addEventListener("scroll", () => {
+        const roadmap = document.getElementById("roadmap");
+        const kite = document.getElementById("kite");
+        const path = document.querySelector(".road-line-path");
+        if (roadmap && kite && path) {
+          const rect = roadmap.getBoundingClientRect();
+          const progress = Math.max(
+            0,
+            Math.min(1, (window.innerHeight - rect.top) / rect.height),
+          );
+          path.style.strokeDashoffset = 1000 * (1 - progress);
+          kite.style.top = `${progress * 100}%`;
+          kite.style.opacity = progress > 0.05 && progress < 0.95 ? 1 : 0;
+        }
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // 4. Dynamic Header Spacer Script (Fixes whitespace issue) - DISABLED
+      /* 
+    function adjustHeaderSpacer() {
+      const header = document.getElementById("mainHeader");
+      const spacer = document.getElementById("header-spacer");
+      if (header && spacer) {
+        // Set the spacer height to match the fixed header's height exactly
+        spacer.style.height = header.offsetHeight + "px";
+      }
+    }
+    // Run on load and resize to ensure 0 gap
+    window.addEventListener("load", adjustHeaderSpacer);
+    window.addEventListener("resize", adjustHeaderSpacer);
+    */
+
+      // 5. Apply Now Modal Logic
+      function openModal(univName) {
+        document.getElementById("applyModal").style.display = "flex";
+        setTimeout(() => {
+          document.getElementById("applyModal").classList.add("active");
+        }, 10);
+        document.getElementById("selectedUniversity").value = univName;
+        document.getElementById("displayUniversity").value = univName;
+        document.getElementById("modalTitle").innerText =
+          `Apply to ${univName}`;
+        document.getElementById("applicationForm").style.display = "block";
+        document.getElementById("successContent").style.display = "none";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        document.getElementById("applyModal").classList.remove("active");
+        setTimeout(() => {
+          document.getElementById("applyModal").style.display = "none";
+          document.body.style.overflow = "auto";
+        }, 300);
+      }
+
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        document.getElementById("applicationForm").style.display = "none";
+        document.getElementById("successContent").style.display = "block";
+      }
+
+      window.onclick = function (event) {
+        const modal = document.getElementById("applyModal");
+        const eligibilityModal = document.getElementById("eligibilityModal");
+        if (event.target == modal) {
+          closeModal();
+        }
+        if (event.target == eligibilityModal) {
+          closeEligibilityModal();
+        }
+      };
+
+      // Eligibility Modal Functions
+      function openEligibilityModal() {
+        const modal = document.getElementById("eligibilityModal");
+        modal.style.display = "flex";
+        setTimeout(() => {
+          modal.classList.add("active");
+        }, 10);
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeEligibilityModal() {
+        const modal = document.getElementById("eligibilityModal");
+        modal.classList.remove("active");
+        setTimeout(() => {
+          modal.style.display = "none";
+          document.body.style.overflow = "auto";
+        }, 300);
+      }
+
+      // 6. Course Card Click (Mobile)
+      document.querySelectorAll(".course-card-my").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".course-card-my").forEach((c) => {
+            if (c !== card) c.classList.remove("active");
+          });
+          card.classList.toggle("active");
+        });
+      });
+
+      // 7. FAQ Accordion Logic (Existing)
+      const faqBtns = document.querySelectorAll(".faq-btn");
+      faqBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector("div");
+
+          // Optional: Close others
+          faqBtns.forEach((otherBtn) => {
+            if (otherBtn !== btn) {
+              otherBtn.nextElementSibling.style.height = "0";
+              const otherIcon = otherBtn.querySelector("div");
+              if (otherIcon) otherIcon.style.transform = "rotate(0deg)";
+            }
+          });
+
+          if (content.style.height && content.style.height !== "0px") {
+            content.style.height = "0";
+            if (icon) icon.style.transform = "rotate(0deg)";
+          } else {
+            content.style.height = content.scrollHeight + "px";
+            if (icon) icon.style.transform = "rotate(45deg)";
+          }
+        });
+      });
+      // 8. NEW: Dynamic FAQ Addition Logic
+      const faqInput = document.getElementById("faqInput");
+      const faqSubmitBtn = document.getElementById("faqSubmitBtn");
+      const faqList = document.getElementById("faqList");
+
+      if (faqSubmitBtn && faqInput && faqList) {
+        faqSubmitBtn.addEventListener("click", () => {
+          const questionText = faqInput.value.trim();
+
+          if (!questionText) {
+            alert("Please enter a question first.");
+            return;
+          }
+
+          // Create the new FAQ item structure
+          const newFaqItem = document.createElement("div");
+          newFaqItem.className =
+            "bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-600 animate-[fadeIn_0.5s_ease-out]";
+
+          newFaqItem.innerHTML = `
+            <button class="faq-btn w-full flex justify-between items-center p-5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-600/50">
+                <span class="font-bold text-gray-900 dark:text-white">${questionText}</span>
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 transition-transform duration-300">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+            </button>
+
+            <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                <div class="p-5 pt-0 text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-gray-600 mt-2">
+                    <span class="italic text-primary font-bold">Pending Answer:</span> Thank you for your question! Our team has received it and will update this section shortly.
+                </div>
+            </div>
+        `;
+          // Add the click event listener to the NEW button (Accordion Logic)
+          const newBtn = newFaqItem.querySelector(".faq-btn");
+          newBtn.addEventListener("click", () => {
+            const content = newBtn.nextElementSibling;
+            const icon = newBtn.querySelector("div");
+
+            // Close others logic (re-querying to include the new item)
+            const allBtns = document.querySelectorAll(".faq-btn");
+            allBtns.forEach((otherBtn) => {
+              if (otherBtn !== newBtn) {
+                otherBtn.nextElementSibling.style.height = "0";
+                const otherIcon = otherBtn.querySelector("div");
+                if (otherIcon) otherIcon.style.transform = "rotate(0deg)";
+              }
+            });
+
+            if (content.style.height && content.style.height !== "0px") {
+              content.style.height = "0";
+              if (icon) icon.style.transform = "rotate(0deg)";
+            } else {
+              content.style.height = content.scrollHeight + "px";
+              if (icon) icon.style.transform = "rotate(45deg)";
+            }
+          });
+
+          // Append to list and clear input
+          faqList.appendChild(newFaqItem);
+          faqInput.value = "";
+
+          // Optional: Scroll the new item into view
+          newFaqItem.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+    </script>
+  </body>
+</html>
